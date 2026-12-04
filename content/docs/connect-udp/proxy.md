@@ -29,7 +29,6 @@ To run a CONNECT-UDP proxy on `https://example.org:4443` with the URI template `
 
 ```go
 t := uritemplate.MustNew("https://example.org:4443/masque?h={target_host}&p={target_port}")
-// ... error handling
 var proxy masque.Proxy
 http.HandleFunc("/masque", func(w http.ResponseWriter, r *http.Request) {
   // parse the UDP proxying request
