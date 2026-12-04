@@ -45,7 +45,7 @@ var _ quic.OOBCapablePacketConn = &myPacketConn{}
 QUIC was designed to be demultiplexed with a number of common UDP-based protocols (see [RFC 9443](https://datatracker.ietf.org/doc/html/rfc9443) for details). This is achieved by inspecting the first few bits of every incoming UDP packet.
 
 ```go
-tr.ReadNonQUICPacket(ctx context.Context, b []byte) (int, net.Addr, error) 
+n, addr, err := tr.ReadNonQUICPacket(ctx, b)
 ```
 
 Using the `ReadNonQUICPacket` method is preferable over implementation this inspection logic outside of quic-go, and passing a wrapped `net.PacketConn` to the `Transport`, as it allows quic-go to use a number of kernel-based optimization (e.g. GSO) that massively speed up QUIC transfers (see [Optimizations]({{< relref path="optimizations.md#gso" >}})).
