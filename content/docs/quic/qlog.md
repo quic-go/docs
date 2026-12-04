@@ -24,7 +24,7 @@ For more sophisticated use cases, applications can implement the callback:
 quic.Config{
   Tracer: func(ctx context.Context, client bool, id quic.ConnectionID) qlogwriter.Trace {
     // application-defined logic
-  }
+  },
 }
 ```
 
@@ -42,7 +42,7 @@ quic.Config{
     trace := qlogwriter.NewConnectionFileSeq(f, client, id, []string{qlog.EventSchema})
     go trace.Run()
     return trace
-  }
+  },
 }
 ```
 
