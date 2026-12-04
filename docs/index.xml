@@ -1538,7 +1538,7 @@ title="Copy code"
 &lt;h2&gt;📝 Future Work&lt;span class="hx:absolute hx:-mt-20" id="-future-work"&gt;&lt;/span&gt;
 &lt;a href="#-future-work" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;ul&gt;
 &lt;li&gt;Implement L4S / &lt;a href="https://datatracker.ietf.org/doc/draft-briscoe-iccrg-prague-congestion-control/"target="_blank" rel="noopener"&gt;Prague&lt;/a&gt;: &lt;a href="https://github.com/quic-go/quic-go/issues/4002"target="_blank" rel="noopener"&gt;#4002&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;Implement &lt;a href="https://datatracker.ietf.org/doc/draft-ietf-tsvwg-careful-resume/"target="_blank" rel="noopener"&gt;Careful Resumption of Congestion Control State&lt;/a&gt;: &lt;a href="https://github.com/quic-go/quic-go/issues/4159"target="_blank" rel="noopener"&gt;#4159&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Implement &lt;a href="https://datatracker.ietf.org/doc/html/rfc9959"target="_blank" rel="noopener"&gt;Careful Resume (RFC 9959)&lt;/a&gt;: &lt;a href="https://github.com/quic-go/quic-go/issues/4159"target="_blank" rel="noopener"&gt;#4159&lt;/a&gt;&lt;/li&gt;
 &lt;li&gt;Pluggable Congestion Control: &lt;a href="https://github.com/quic-go/quic-go/issues/776"target="_blank" rel="noopener"&gt;#776&lt;/a&gt;&lt;/li&gt;
 &lt;li&gt;Implement persistent congestion detection: &lt;a href="https://github.com/quic-go/quic-go/issues/1691"target="_blank" rel="noopener"&gt;#1691&lt;/a&gt;&lt;/li&gt;
 &lt;/ul&gt;</description></item><item><title>Datagrams</title><link>https://quic-go.net/docs/quic/datagrams/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://quic-go.net/docs/quic/datagrams/</guid><description>
