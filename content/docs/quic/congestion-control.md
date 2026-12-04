@@ -10,6 +10,6 @@ A congestion controller aims to regulate network traffic to prevent overloading 
 ## 📝 Future Work
 
 * Implement L4S / [Prague](https://datatracker.ietf.org/doc/draft-briscoe-iccrg-prague-congestion-control/): [#4002](https://github.com/quic-go/quic-go/issues/4002)
-* Implement [Careful Resumption of Congestion Control State](https://datatracker.ietf.org/doc/draft-ietf-tsvwg-careful-resume/): [#4159](https://github.com/quic-go/quic-go/issues/4159)
+* Implement [Careful Resume (RFC 9959)](https://datatracker.ietf.org/doc/html/rfc9959): [#4159](https://github.com/quic-go/quic-go/issues/4159)
 * Pluggable Congestion Control: [#776](https://github.com/quic-go/quic-go/issues/776)
 * Implement persistent congestion detection: [#1691](https://github.com/quic-go/quic-go/issues/1691)
