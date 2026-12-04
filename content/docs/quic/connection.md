@@ -112,7 +112,7 @@ This will cause a PING frame to be sent approximately every `KeepAlivePeriod` wh
 
 In case the peer closes the QUIC connection, all calls to open streams, accept streams, as well as all methods on streams immediately return an error. Additionally, it is set as cancellation cause of the connection context. In most cases, applications won't need to closely inspect the error returned. 
 
-The most common way to handle an error is by interface-asserting it to `net.Error`, and (for example) retry the last operation if it's a temporary error.
+All of these errors wrap `net.ErrClosed`, so `errors.Is(err, net.ErrClosed)` can be used to check if the connection was closed. The timeout errors (`quic.HandshakeTimeoutError` and `quic.IdleTimeoutError`) implement `net.Error`, with `Timeout()` returning `true`.
 
 The following example shows how to inspect an error in detail:
 
@@ -141,8 +141,8 @@ if _, ok := errors.AsType[*quic.StatelessResetError](err); ok {
 ```
 
 * `quic.VersionNegotiationError`: Happens during the handshake, if [Version Negotiation]({{< relref "transport.md#version-negotiation" >}}) fails, i.e. when there is no overlap between the client's and the server's supported QUIC versions.
-* `quic.HandshakeTimeoutError`: Happens if no packets are received for `quic.Config.HandshakeIdleTimeout` during the handshake, or if the handshake doesn't complete within twice that duration.
-* `quic.IdleTimeoutError`: Happens after completion of the handshake if the connection is [idle](#idle-timeout) for longer than the minimum of both peers idle timeouts.
+* `quic.HandshakeTimeoutError`: Happens if the handshake doesn't complete within twice `quic.Config.HandshakeIdleTimeout`, even though packets are still being received from the peer.
+* `quic.IdleTimeoutError`: Happens if no packets are received for `quic.Config.HandshakeIdleTimeout` during the handshake (e.g. because the server is unreachable), or after completion of the handshake if the connection is [idle](#idle-timeout) for longer than the minimum of both peers' idle timeouts.
 * `quic.StatelessResetError`: Happens when a [Stateless Reset]({{< relref "transport.md#stateless-reset" >}}) is received.
 * `quic.TransportError`: Can indicate a QUIC protocol violation, a rejected connection attempt (e.g. `CONNECTION_REFUSED`), or a TLS handshake error.
 * `quic.ApplicationError`: Happens when the remote decides to close the connection, see above.
