@@ -81,3 +81,4 @@ The code snippet shows all the knobs that need to be turned to send a request in
 * Support for zstd Content Encoding: [#4100](https://github.com/quic-go/quic-go/issues/4100)
 * Happy Eyeballs Support: [#3755](https://github.com/quic-go/quic-go/issues/3755)
 * Use [`Early-Data` header field](https://datatracker.ietf.org/doc/html/rfc8470#section-5.1) for 0-RTT requests, retry on 425 response status: [#4381](https://github.com/quic-go/quic-go/issues/4381)
+* Verify that the server didn't accept 0-RTT with incompatible SETTINGS: [#5772](https://github.com/quic-go/quic-go/issues/5772)
