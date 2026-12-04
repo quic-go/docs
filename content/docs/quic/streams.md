@@ -90,7 +90,7 @@ quic-go exposes three different stream abstractions: A `quic.SendStream` and a `
 
 The `quic.SendStream` is a unidirectional stream opened by us. It implements the `io.Writer` interface. Invoking `Close` closes the stream, i.e. it sends a STREAM frame with the FIN bit set. On the receiver side, this will be surfaced as an `io.EOF` returned from the `io.Reader` once all data has been consumed. 
 
-If the application needs to abruptly stop sending data on a stream, it can do so by by calling `CancelWrite` with an application-defined error code (an unsigned 62-bit number). This call immediately halts data transmission; any pending data will not be retransmitted. On the receiver side, this is surfaced as a `quic.StreamError` containing that error code on `stream.Read`.
+If the application needs to abruptly stop sending data on a stream, it can do so by by calling `CancelWrite` with an application-defined error code (an unsigned 62-bit number). This call immediately halts data transmission; any pending data will not be retransmitted. On the receiver side, this is surfaced as a `*quic.StreamError` containing that error code on `stream.Read`.
 
 Calling `Close` after `CancelWrite` does not undo the cancellation.
 
@@ -101,7 +101,7 @@ It is valid to call `CancelWrite` after `Close`. This immediately aborts transmi
 
 The `quic.ReceiveStream` is a unidirectional stream opened by the peer. It implements the `io.Reader` interface. It returns an `io.EOF` once the peer closes the stream, i.e. once we receive a STREAM frame with the FIN bit set.
 
-In case the application is no longer interest in receiving data from a `quic.ReceiveStream`, it can ask the sender to abort data transmission by calling `CancelRead` with an application-defined error code (an unsigned 62-bit number). On the sender side, this is surfaced as a `quic.StreamError` containing that error code on `stream.Write`.
+In case the application is no longer interest in receiving data from a `quic.ReceiveStream`, it can ask the sender to abort data transmission by calling `CancelRead` with an application-defined error code (an unsigned 62-bit number). On the sender side, this is surfaced as a `*quic.StreamError` containing that error code on `stream.Write`.
 
 
 ### Bidirectional Stream
@@ -119,7 +119,7 @@ A bidirectional stream is only closed once **both** the read and the write side 
 
 ## Stream Errors
 
-When a stream is reset (i.e. when `CancelRead` or `CancelWrite` are used), applications can communicate an error code (a 62-bit unsigned integer value) to the peer. Subsequent calls to Read and Write may return an error that can be type-asserted as a `quic.StreamError`.
+When a stream is reset (i.e. when `CancelRead` or `CancelWrite` are used), applications can communicate an error code (a 62-bit unsigned integer value) to the peer. Subsequent calls to Read and Write may return a `*quic.StreamError`.
 
 QUIC itself does not interpret this value; instead, it is the responsibility of the application layer to assign specific meanings to different error codes. 
 
