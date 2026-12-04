@@ -24,7 +24,7 @@ And received using `ReceiveDatagram`:
 msg, err := conn.ReceiveDatagram(context.Background())
 ```
 
-Note that this code path is currently not optimized. It works for datagrams that are sent occasionally, but it doesn't achieve the same throughput as writing data on a stream. Please get in touch on issue #3766 if your use case relies on high datagram throughput, or if you'd like to help fix this issue.
+Note that this code path is currently not optimized. It works for datagrams that are sent occasionally, but it doesn't achieve the same throughput as writing data on a stream.
 
 ## 📝 Future Work
 
