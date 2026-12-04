@@ -27,7 +27,9 @@ The `http.Client` can then be used to perform HTTP requests over HTTP/3.
 
 To use a custom `quic.Transport`, the function used to dial new QUIC connections can be configured:
 ```go
-tr := quic.Transport{}
+udpConn, err := net.ListenUDP("udp", nil)
+// ... error handling
+tr := &quic.Transport{Conn: udpConn}
 h3tr := &http3.Transport{
 	TLSClientConfig: &tls.Config{},  // set a TLS client config, if desired 
 	QUICConfig:      &quic.Config{}, // QUIC connection options 
