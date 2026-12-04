@@ -38,8 +38,8 @@ ln, err := quic.Listen(udpConn, tlsConf, quicConf)
 
 When using the shortcut, it's not possible to reuse the same UDP socket for outgoing connections.
 
-{{< callout type="warning" >}}
-  While closing the listener associated with a `Transport` doesn't close QUIC connections accepted from this listener, closing a listener created using these shortcuts causes all accepted connections to be immediately terminated.
+{{< callout type="info" >}}
+  Just like closing a listener associated with a `Transport`, closing a listener created using these shortcuts doesn't close QUIC connections accepted from this listener. Once the listener and all of these connections are closed, quic-go stops reading from the UDP socket. When using `quic.ListenAddr`, it also closes the UDP socket it created.
 {{< /callout >}}
 
 ## Certificate Size Considerations {#cert-size}
