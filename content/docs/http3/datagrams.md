@@ -41,6 +41,8 @@ http.HandleFunc("/datagrams", func(w http.ResponseWriter, r *http.Request) {
 
 After HTTP datagram has been verified, it is possible to "take over" the stream by type-asserting the `http.ResponseWriter` to an `http3.HTTPStreamer` and calling the `HTTPStream` method. The returned `http3.Stream` has two methods, `SendDatagram` and `ReceiveDatagram`, to send and receive datagrams, respectively.
 
+`HTTPStream` doesn't send the response header. It is sent by flushing the `http.ResponseWriter`, either before or after calling `HTTPStream`. Writes to the stream fail until the response header has been sent, and must not be made while the `http.ResponseWriter` is being flushed.
+
 Once `HTTPStream` has been called, the stream behaves akin to a [QUIC Stream]({{< relref "../quic/streams.md" >}}) in terms of reads, writes and stream cancellations.
 
 The `http3.Stream` still applies HTTP/3 DATA framing to reads and writes. The Capsule protocol defined in [section 3 of RFC 9297](https://datatracker.ietf.org/doc/html/rfc9297#section-3) sends capsules inside these DATA frames.
@@ -52,6 +54,10 @@ Continuing the code sample from above:
 http.HandleFunc("/datagrams", func(w http.ResponseWriter, r *http.Request) {
 	// ... check for HTTP datagram support, see above
 	w.WriteHeader(http.StatusOK)
+	// send the response header
+	if err := http.NewResponseController(w).Flush(); err != nil {
+		// ... handle error ...
+	}
 
 	str := w.(http3.HTTPStreamer).HTTPStream()
 
