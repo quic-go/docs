@@ -34,7 +34,7 @@ title="Copy code"
 &lt;/button&gt;
 &lt;/div&gt;
 &lt;/div&gt;
-&lt;p&gt;&lt;code&gt;http3.ConfigureTLSConfig&lt;/code&gt; takes a &lt;code&gt;tls.Config&lt;/code&gt; and configures the &lt;code&gt;GetConfigForClient&lt;/code&gt; such that the correct ALPN value for HTTP/3 is used.&lt;/p&gt;
+&lt;p&gt;&lt;code&gt;http3.ConfigureTLSConfig&lt;/code&gt; takes a &lt;code&gt;tls.Config&lt;/code&gt; and returns a copy that uses the ALPN value for HTTP/3 (&lt;code&gt;h3&lt;/code&gt;). If the &lt;code&gt;tls.Config&lt;/code&gt; has a &lt;code&gt;GetConfigForClient&lt;/code&gt; callback, the configs returned by it are adjusted the same way.&lt;/p&gt;
 &lt;h2&gt;Using a &lt;code&gt;quic.Transport&lt;/code&gt;&lt;span class="hx:absolute hx:-mt-20" id="using-a-quictransport"&gt;&lt;/span&gt;
 &lt;a href="#using-a-quictransport" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;It is also possible to manually set up a &lt;code&gt;quic.Transport&lt;/code&gt;, and then pass the listener to the server. This is useful when you want to set configuration options on the &lt;code&gt;quic.Transport&lt;/code&gt;.&lt;/p&gt;
 &lt;div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code"&gt;
