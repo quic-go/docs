@@ -37,7 +37,7 @@ For example, to log to a file, `qlogwriter.NewConnectionFileSeq` can be used:
 quic.Config{
   Tracer: func(ctx context.Context, client bool, id quic.ConnectionID) qlogwriter.Trace {
     // application-defined logic, e.g. to conditionally enable qlogging
-    f, err := os.Create(fmt.Sprintf("connection_%x.sqlog", id))
+    f, err := os.Create(fmt.Sprintf("connection_%s.sqlog", id))
     // ... error handling
     trace := qlogwriter.NewConnectionFileSeq(f, client, id, []string{qlog.EventSchema})
     go trace.Run()
