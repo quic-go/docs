@@ -27,7 +27,7 @@ server := http3.Server{
 err := server.ListenAndServe()
 ```
 
-`http3.ConfigureTLSConfig` takes a `tls.Config` and configures the `GetConfigForClient` such that the correct ALPN value for HTTP/3 is used.
+`http3.ConfigureTLSConfig` takes a `tls.Config` and returns a copy that uses the ALPN value for HTTP/3 (`h3`). If the `tls.Config` has a `GetConfigForClient` callback, the configs returned by it are adjusted the same way.
 
 ## Using a `quic.Transport`
 
