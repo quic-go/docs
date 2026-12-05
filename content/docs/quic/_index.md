@@ -12,4 +12,4 @@ In addition to these base RFCs, it also implements the following RFCs:
 * QUIC Version 2 ([RFC 9369](https://datatracker.ietf.org/doc/html/rfc9369))
 * QUIC Event Logging using qlog ([draft-ietf-quic-qlog-main-schema](https://datatracker.ietf.org/doc/draft-ietf-quic-qlog-main-schema/) and [draft-ietf-quic-qlog-quic-events](https://datatracker.ietf.org/doc/draft-ietf-quic-qlog-quic-events/))
 
-It is used by a wide variaty of users, see the [README](https://github.com/quic-go/quic-go) for a list of notable projects.
+It is used by a wide variety of users; see the [README](https://github.com/quic-go/quic-go) for a list of notable projects.

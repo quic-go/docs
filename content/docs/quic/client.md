@@ -18,7 +18,7 @@ conn, err := tr.Dial(ctx, <server address>, <tls.Config>, <quic.Config>)
 
 ## Using the Convenience Functions
 
-As a shortcut, `quic.Dial` and `quic.DialAddr` can be used without explictly initializing a `quic.Transport`:
+As a shortcut, `quic.Dial` and `quic.DialAddr` can be used without explicitly initializing a `quic.Transport`:
 
 ```go
 ctx, cancel := context.WithTimeout(context.Background(), 3*time.Second) // 3s handshake timeout
@@ -26,14 +26,14 @@ defer cancel()
 conn, err := quic.Dial(ctx, udpConn, <server address>, <tls.Config>, <quic.Config>)
 ```
 
-Just as we saw before when used a similar shortcut to run a server, it's also not possible to reuse the same UDP socket for other outgoing connections, or to listen for incoming connections.
+Just as we saw before when we used a similar shortcut to run a server, it's also not possible to reuse the same UDP socket for other outgoing connections, or to listen for incoming connections.
 
 
 ## TLS Session Resumption {#tls-session-resumption}
 
 Just as a TLS client running on top of a TCP connection, a QUIC client can also use [TLS session resumption](https://datatracker.ietf.org/doc/html/rfc8446#section-2.2). Session resumption allows the skipping of certain parts of the TLS handshake. For example, the server doesn't need to send its certificate again.
 
-To use session resumption, nothing needs to be done on the QUIC layer. It is enabled the same way as when using the standard library TLS over TCP, i.e. by settings the `tls.Config.ClientSessionCache`.
+To use session resumption, nothing needs to be done on the QUIC layer. It is enabled the same way as when using the standard library TLS over TCP, i.e. by setting the `tls.Config.ClientSessionCache`.
 
 
 ## 0-RTT
@@ -107,7 +107,7 @@ When performing a 0-RTT session resumption, the same [flow control limits]({{< r
 
 As described in [Section 8 of RFC 8446](https://datatracker.ietf.org/doc/html/rfc8446#section-8), application data sent in 0-RTT (what TLS 1.3 calls "Early Data") has different security properties than application data sent after completion of the handshake. 0-RTT data is encrypted, and an observer won't be able to decrypt it. However, since data is sent before the client has received any fresh key material from the server, an attacker can record the 0-RTT data and replay it to the server at a later point, or to a different server in a load-balanced server deployment.
 
-In general it is only safe to perform idempotent actions in 0-RTT. It is the client's responsibility to make sure that the data it sends is appropriate to send in 0-RTT. For many application protocols, this means limiting to the use of 0-RTT to certain kinds of data, and delaying the sending of other data until the handshake has completed.
+In general it is only safe to perform idempotent actions in 0-RTT. It is the client's responsibility to make sure that the data it sends is appropriate to send in 0-RTT. For many application protocols, this means limiting the use of 0-RTT to certain kinds of data, and delaying the sending of other data until the handshake has completed.
 
 This can easily be accomplished by blocking on the channel returned by `HandshakeComplete`.
 ```go
@@ -134,7 +134,7 @@ As mentioned above, the client applies the flow control limits used on the initi
 
 Upon rejecting 0-RTT, the server discards all 0-RTT packets sent by the client. This results in the invalidation of all opened streams and any data sent. quic-go does not automatically retransmit data sent in 0-RTT after completion of the handshake. It's the application's responsibility to detect this error and respond appropriately.
 
-The `quic.Conn` returned by `DialEarly` behaves as if it had been [closed]({{< relref "connection.md#closing" >}}): all calls to `OpenStream`, `AcceptStream`, as well as `Read` and `Write` calls on streams return a `quic.Err0RTTRejected`. **However, the underlying QUIC connection remains open**, it is only used as a signal to the application that all data sent so far was not processed by the server. To continue communication, the application can transition to using `NextConnection`:
+The `quic.Conn` returned by `DialEarly` behaves as if it had been [closed]({{< relref "connection.md#closing" >}}): all calls to `OpenStream`, `AcceptStream`, as well as `Read` and `Write` calls on streams return a `quic.Err0RTTRejected`. **However, the underlying QUIC connection remains open**; the `quic.Conn` is only used as a signal to the application that none of the data sent so far was processed by the server. To continue communication, the application can transition to using `NextConnection`:
 
 ```go
 conn, err := tr.DialEarly(ctx, <server address>, <tls.Config>, <quic.Config>)
