@@ -107,7 +107,7 @@ It is invalid to pass an unconnected socket to &lt;code&gt;ProxyConnectedSocket&
 &lt;p&gt;When a client establishes a new WebTransport session it:&lt;/p&gt;
 &lt;ol&gt;
 &lt;li&gt;First establishes an HTTP/3 connection to the server.&lt;/li&gt;
-&lt;li&gt;It sends an HTTP request (using the Extended CONNECT protocol) to the server, requesting to establish a WebTransport session.&lt;/li&gt;
+&lt;li&gt;Sends an HTTP request (using the Extended CONNECT protocol) to the server, requesting to establish a WebTransport session.&lt;/li&gt;
 &lt;/ol&gt;
 &lt;h2&gt;Accepting a WebTransport Session&lt;span class="hx:absolute hx:-mt-20" id="accepting-a-webtransport-session"&gt;&lt;/span&gt;
 &lt;a href="#accepting-a-webtransport-session" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;To start a WebTransport server, it is necessary to:&lt;/p&gt;
@@ -1095,7 +1095,7 @@ title="Copy code"
 &lt;li&gt;Mitigate &lt;a href="https://quic-go.net/docs/quic/server/#cert-size"&gt;Performance Impact of Large Certificates&lt;/a&gt; by sending two ClientHellos: &lt;a href="https://github.com/quic-go/quic-go/issues/3775"target="_blank" rel="noopener"&gt;#3775&lt;/a&gt;&lt;/li&gt;
 &lt;li&gt;Happy Eyeballs for &lt;code&gt;DialAddr&lt;/code&gt;: &lt;a href="https://github.com/quic-go/quic-go/issues/3772"target="_blank" rel="noopener"&gt;#3772&lt;/a&gt;&lt;/li&gt;
 &lt;/ul&gt;</description></item><item><title>Session</title><link>https://quic-go.net/docs/webtransport/session/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://quic-go.net/docs/webtransport/session/</guid><description>
-&lt;p&gt;A WebTransport Session functions similarly to a &lt;a href="https://quic-go.net/docs/quic/connection/"&gt;QUIC Connection&lt;/a&gt;, enabling the opening and accepting of streams, as well as the sending and receiving of datagrams.&lt;/p&gt;
+&lt;p&gt;A WebTransport session functions similarly to a &lt;a href="https://quic-go.net/docs/quic/connection/"&gt;QUIC Connection&lt;/a&gt;, enabling the opening and accepting of streams, as well as the sending and receiving of datagrams.&lt;/p&gt;
 &lt;p&gt;The API of &lt;code&gt;webtransport.Session&lt;/code&gt; is &lt;em&gt;almost&lt;/em&gt; identical to that of &lt;code&gt;quic.Conn&lt;/code&gt;, with a few minor differences: For example, QUIC allows streams to be reset using a 62-bit error code, whereas WebTransport limits the error code range to 32 bits.&lt;/p&gt;
 &lt;h2&gt;Closing a WebTransport Session&lt;span class="hx:absolute hx:-mt-20" id="closing-a-webtransport-session"&gt;&lt;/span&gt;
 &lt;a href="#closing-a-webtransport-session" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;The WebTransport session can be closed by calling the &lt;code&gt;CloseWithError&lt;/code&gt; method:&lt;/p&gt;
@@ -1306,7 +1306,7 @@ title="Copy code"
 &lt;p&gt;A WebTransport stream functions similarly to a &lt;a href="https://quic-go.net/docs/quic/streams/"&gt;QUIC Stream&lt;/a&gt;. In particular, the stream state machines are exactly the same, as detailed in the &lt;a href="https://quic-go.net/docs/quic/streams/#states"&gt;QUIC Stream documentation&lt;/a&gt;. WebTransport supports both unidirectional and bidirectional streams.&lt;/p&gt;
 &lt;p&gt;The main difference between a QUIC stream and a WebTransport stream lies in the type of error codes used to reset the stream: QUIC allows error codes up to a 62-bit unsigned integer, while WebTransport error codes are limited to a 32-bit unsigned integer.&lt;/p&gt;
 &lt;h2&gt;Stream Errors&lt;span class="hx:absolute hx:-mt-20" id="stream-errors"&gt;&lt;/span&gt;
-&lt;a href="#stream-errors" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;When a stream is reset (i.e. when &lt;code&gt;CancelRead&lt;/code&gt; or &lt;code&gt;CancelWrite&lt;/code&gt; are used), applications can communicate an error code to the peer. Subsequent calls to Read and Write may return an error that can be type-asserted as a &lt;code&gt;webtransport.StreamError&lt;/code&gt;.&lt;/p&gt;
+&lt;a href="#stream-errors" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;When a stream is reset (i.e. when &lt;code&gt;CancelRead&lt;/code&gt; or &lt;code&gt;CancelWrite&lt;/code&gt; is used), applications can communicate an error code to the peer. Subsequent calls to &lt;code&gt;Read&lt;/code&gt; and &lt;code&gt;Write&lt;/code&gt; may return an error that can be type-asserted as a &lt;code&gt;webtransport.StreamError&lt;/code&gt;.&lt;/p&gt;
 &lt;p&gt;WebTransport itself does not interpret this value; instead, it is the responsibility of the application layer to assign specific meanings to different error codes.&lt;/p&gt;
 &lt;p&gt;Below is an example of how to type-assert an error as a &lt;code&gt;webtransport.StreamError&lt;/code&gt;:&lt;/p&gt;
 &lt;div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code"&gt;
