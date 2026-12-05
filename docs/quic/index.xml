@@ -1091,7 +1091,7 @@ title="Copy code"
 &lt;/button&gt;
 &lt;/div&gt;
 &lt;/div&gt;
-&lt;p&gt;The &lt;code&gt;context.Context&lt;/code&gt; passed to this callback is never closed, and is derived from the context returned from &lt;a href="https://quic-go.net/docs/quic/connection/#conn-context"&gt;&lt;code&gt;quic.Config.ConnContext&lt;/code&gt;&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;For incoming connections, the &lt;code&gt;context.Context&lt;/code&gt; passed to this callback is derived from &lt;a href="https://quic-go.net/docs/quic/connection/#conn-context"&gt;&lt;code&gt;quic.Transport.ConnContext&lt;/code&gt;&lt;/a&gt;, and is canceled when the connection closes or the handshake fails. For outgoing connections, it is the context passed to &lt;code&gt;Dial&lt;/code&gt;.&lt;/p&gt;
 &lt;p&gt;It is valid to return &lt;code&gt;nil&lt;/code&gt; for the &lt;code&gt;qlogwriter.Trace&lt;/code&gt; from this callback. In this case, qlogging will be disabled for this connection.&lt;/p&gt;
 &lt;p&gt;For example, to log to a file, &lt;code&gt;qlogwriter.NewConnectionFileSeq&lt;/code&gt; can be used:&lt;/p&gt;
 &lt;div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code"&gt;
