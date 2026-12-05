@@ -3,7 +3,7 @@
 &lt;ol&gt;
 &lt;li&gt;Set up an HTTP/3 server that defines an &lt;code&gt;http.Handler&lt;/code&gt; for the URI template.&lt;/li&gt;
 &lt;li&gt;Decode the client&amp;rsquo;s request and create a socket to the target.&lt;/li&gt;
-&lt;li&gt;Use the &lt;code&gt;masque.Proxy&lt;/code&gt; to handle proxying UDP of the UDP packet flow.&lt;/li&gt;
+&lt;li&gt;Use the &lt;code&gt;masque.Proxy&lt;/code&gt; to proxy the UDP packet flow.&lt;/li&gt;
 &lt;/ol&gt;
 &lt;h2&gt;URI Templates&lt;span class="hx:absolute hx:-mt-20" id="uri-templates"&gt;&lt;/span&gt;
 &lt;a href="#uri-templates" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;HTTP clients are configured to use a CONNECT-UDP proxy with a URI Template (&lt;a href="https://datatracker.ietf.org/doc/html/rfc6570"target="_blank" rel="noopener"&gt;RFC 6570&lt;/a&gt;).
@@ -51,20 +51,20 @@ title="Copy code"
 &lt;/button&gt;
 &lt;/div&gt;
 &lt;/div&gt;
-&lt;p&gt;&lt;code&gt;masque.ParseProxyRequest&lt;/code&gt; parses the Extended CONNECT request, and extracts the target host and port from the URI template. If parsing of the request fails, it returns a &lt;code&gt;masque.ProxyRequestParseError&lt;/code&gt;. This struct contains a field &amp;lsquo;HTTPStatus&amp;rsquo;, allowing the application to reject invalid requests with the correct HTTP status code.&lt;/p&gt;
+&lt;p&gt;&lt;code&gt;masque.ParseProxyRequest&lt;/code&gt; parses the Extended CONNECT request, and extracts the target host and port from the URI template. If parsing of the request fails, it returns a &lt;code&gt;masque.ProxyRequestParseError&lt;/code&gt;. This struct contains a field &lt;code&gt;HTTPStatus&lt;/code&gt;, allowing the application to reject invalid requests with the correct HTTP status code.&lt;/p&gt;
 &lt;p&gt;The &lt;code&gt;masque.ProxyRequest.Target&lt;/code&gt; contains the requested target encoded as &lt;code&gt;{target_host}:{target_port}&lt;/code&gt;. Applications can implement custom logic to decide which proxying requests are permissible.&lt;/p&gt;
 &lt;div class="hx:overflow-x-auto hx:mt-6 hx:flex hx:rounded-lg hx:border hx:py-2 hx:ltr:pr-4 hx:rtl:pl-4 hx:contrast-more:border-current hx:contrast-more:dark:border-current hx:border-amber-200 hx:bg-amber-100 hx:text-amber-900 hx:dark:border-amber-200/30 hx:dark:bg-amber-900/30 hx:dark:text-amber-200"&gt;
 &lt;div class="hx:ltr:pl-3 hx:ltr:pr-2 hx:rtl:pr-3 hx:rtl:pl-2"&gt;&lt;svg height=1.2em class="hx:inline-block hx:align-middle" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"&gt;&lt;path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/&gt;&lt;/svg&gt;&lt;/div&gt;
 &lt;div class="hx:w-full hx:min-w-0 hx:leading-7"&gt;
-&lt;div class="hx:mt-6 hx:leading-7 hx:first:mt-0"&gt;Applications may add custom header fields to the response header, but must not call &lt;code&gt;WriteHeader&lt;/code&gt; on the &lt;code&gt;http.ResponseWriter&lt;/code&gt;
+&lt;div class="hx:mt-6 hx:leading-7 hx:first:mt-0"&gt;Applications may add custom header fields to the response header, but must not call &lt;code&gt;WriteHeader&lt;/code&gt; on the &lt;code&gt;http.ResponseWriter&lt;/code&gt;.
 The header is sent when &lt;code&gt;Proxy.Proxy&lt;/code&gt; is called.&lt;/div&gt;
 &lt;/div&gt;
 &lt;/div&gt;
 &lt;p&gt;For more details on how to set up and configure an HTTP/3 server, see &lt;a href="https://quic-go.net/docs/http3/server/"&gt;Serving HTTP/3&lt;/a&gt;.&lt;/p&gt;
 &lt;h2&gt;Managing UDP Sockets&lt;span class="hx:absolute hx:-mt-20" id="managing-udp-sockets"&gt;&lt;/span&gt;
-&lt;a href="#managing-udp-sockets" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;The &lt;code&gt;proxy.Proxy&lt;/code&gt; function used above creates a new connected UDP socket on &lt;code&gt;:0&lt;/code&gt; to send UDP datagrams to the target.
+&lt;a href="#managing-udp-sockets" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;The &lt;code&gt;Proxy.Proxy&lt;/code&gt; method used above creates a new connected UDP socket on &lt;code&gt;:0&lt;/code&gt; to send UDP datagrams to the target.
 When it creates the socket, it also sends a Proxy-Status response header (&lt;a href="https://datatracker.ietf.org/doc/html/rfc9209"target="_blank" rel="noopener"&gt;RFC 9209&lt;/a&gt;) with details such as DNS errors or the resolved next hop.&lt;/p&gt;
-&lt;p&gt;An application that wishes a more fine-grained control over the socket can instead use &lt;code&gt;Proxy.ProxyConnectedSocket&lt;/code&gt;:&lt;/p&gt;
+&lt;p&gt;An application that wants more fine-grained control over the socket can instead use &lt;code&gt;Proxy.ProxyConnectedSocket&lt;/code&gt;:&lt;/p&gt;
 &lt;div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code"&gt;
 &lt;div&gt;&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-go" data-lang="go"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="nx"&gt;http&lt;/span&gt;&lt;span class="p"&gt;.&lt;/span&gt;&lt;span class="nf"&gt;HandleFunc&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="s"&gt;&amp;#34;/masque&amp;#34;&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="kd"&gt;func&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="nx"&gt;w&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nx"&gt;http&lt;/span&gt;&lt;span class="p"&gt;.&lt;/span&gt;&lt;span class="nx"&gt;ResponseWriter&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nx"&gt;r&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;*&lt;/span&gt;&lt;span class="nx"&gt;http&lt;/span&gt;&lt;span class="p"&gt;.&lt;/span&gt;&lt;span class="nx"&gt;Request&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="p"&gt;{&lt;/span&gt;&lt;span class="w"&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="c1"&gt;// parse the UDP proxying request&lt;/span&gt;&lt;span class="w"&gt;
