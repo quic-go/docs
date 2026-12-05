@@ -45,7 +45,7 @@ path, err := conn.AddPath(tr2)
 // ... error handling
 ```
 
-This code does nothing more than creating a new `quic.Path`. No packets are sent over the new path yet.
+This code does nothing more than create a new `quic.Path`. No packets are sent over the new path yet.
 Path probing is started by calling the `Probe` method on the `Path`.
 
 ```go

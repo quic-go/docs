@@ -6,7 +6,7 @@ weight: 2
 
 ## Using a `quic.Transport`
 
-The central entry point is the `quic.Transport`. A `Transport` manages all QUIC connections running on a single UDP socket. Since QUIC uses Connection IDs, it can demultiplex a listener (accepting incoming connections) and an arbitrary number of outgoing QUIC connections on the same UDP socket.
+The central entry point is the `quic.Transport`. A `Transport` manages all QUIC connections running on a single UDP socket. Since QUIC uses connection IDs, it can demultiplex a listener (accepting incoming connections) and an arbitrary number of outgoing QUIC connections on the same UDP socket.
 
 ```go
 udpConn, err := net.ListenUDP("udp4", &net.UDPAddr{Port: 1234})
@@ -19,7 +19,7 @@ ln, err := tr.Listen(tlsConf, quicConf)
 for {
   conn, err := ln.Accept(context.Background())
   // ... error handling
-  // handle the connection, usually in a new Go routine
+  // handle the connection, usually in a new goroutine
 }
 ```
 
@@ -87,7 +87,7 @@ ln, err := tr.ListenEarly(tlsConf, quicConf)
 conn, err := ln.Accept(context.Background())
 // ... error handling
 go func() {
-  // It is now possible to open streams and send data in 0.5-RTT data
+  // It is now possible to open streams and send 0.5-RTT data
   str, err := conn.OpenStream()
   // ... error handling
 
@@ -108,7 +108,7 @@ At any point, the application can wait for completion of the handshake by blocki
 
 ## 0-RTT
 
-From the server's perspective, accepting 0-RTT connection looks very similar to accepting a 0.5-RTT connection.
+From the server's perspective, accepting a 0-RTT connection looks very similar to accepting a 0.5-RTT connection.
 The main difference is that with 0-RTT, the client is able to open streams right away, which can be accepted using `AcceptStream`.
 
 ```mermaid

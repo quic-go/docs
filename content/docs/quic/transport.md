@@ -6,9 +6,9 @@ weight: 1
 
 ## Initializing a Transport
 
-The central entrypoint into quic-go is the `quic.Transport`. It used both when running a QUIC server and when dialing QUIC connections.
+The central entry point into quic-go is the `quic.Transport`. It is used both when running a QUIC server and when dialing QUIC connections.
 
-Other than TCP, which identifies connections by their 4-tuple (i.e. the combination of the client's and server's IP address and port), QUIC uses connection IDs to demultiplex connections. That means that an arbitrary number of QUIC connections can be run on the same UDP socket. It is even possible to run a server (accepting incoming connections) and clients (establishing outgoing connections) on the socket.
+Unlike TCP, which identifies connections by their 4-tuple (i.e. the combination of the client's and server's IP address and port), QUIC uses connection IDs to demultiplex connections. That means that an arbitrary number of QUIC connections can be run on the same UDP socket. It is even possible to run a server (accepting incoming connections) and clients (establishing outgoing connections) on the socket.
 
 The following code creates a new `quic.Transport` that uses UDP port 6121 on all available interfaces.
 ```go
@@ -48,7 +48,7 @@ QUIC was designed to be demultiplexed with a number of common UDP-based protocol
 n, addr, err := tr.ReadNonQUICPacket(ctx, b)
 ```
 
-Using the `ReadNonQUICPacket` method is preferable over implementation this inspection logic outside of quic-go, and passing a wrapped `net.PacketConn` to the `Transport`, as it allows quic-go to use a number of kernel-based optimization (e.g. GSO) that massively speed up QUIC transfers (see [Optimizations]({{< relref path="optimizations.md#gso" >}})).
+Using the `ReadNonQUICPacket` method is preferable over implementing this inspection logic outside of quic-go, and passing a wrapped `net.PacketConn` to the `Transport`, as it allows quic-go to use a number of kernel-based optimizations (e.g. GSO) that massively speed up QUIC transfers (see [Optimizations]({{< relref path="optimizations.md#gso" >}})).
 
 ## Stateless Resets {#stateless-reset}
 
@@ -92,7 +92,7 @@ quic.Config{
 }
 ```
 
-For the client, the first version in the `Versions` slice is used when dialing a new connection. The remaining versions are only used if the server doesn't support the first version and sends Version Negotiation packet. For the server, the order of the versions doesn't have any meaning.
+For the client, the first version in the `Versions` slice is used when dialing a new connection. The remaining versions are only used if the server doesn't support the first version and sends a Version Negotiation packet. For the server, the order of the versions doesn't have any meaning.
 
 By default, quic-go supports both versions, but prefers version 1, as this is the most commonly deployed QUIC version at this time.
 

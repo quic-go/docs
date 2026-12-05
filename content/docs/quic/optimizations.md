@@ -8,7 +8,7 @@ weight: 20
 
 `net.UDPConn.WriteMsgUDP` sends a single UDP packet. Under the hood, the standard library uses the `sendmsg` syscall. In principle, this is all we need to make QUIC work. However, for high-throughput transfers, the cost of these syscalls adds up.
 
-Generic Segmentation Offload (GSO) allows applications to pass a large (up to 64 kB) buffer to the kernel, and have the kernel chop this buffer up into smaller pieces. This comes with a few requirements: all packets are sent to the same receiver address, and all packets except the last one need to have exactly the same size. quic-go handles all this complexity, and is able to optimize the creation of new packets by creating them in GSO-sized batched.
+Generic Segmentation Offload (GSO) allows applications to pass a large (up to 64 kB) buffer to the kernel, and have the kernel chop this buffer up into smaller pieces. This comes with a few requirements: all packets are sent to the same receiver address, and all packets except the last one need to have exactly the same size. quic-go handles all this complexity, and is able to optimize the creation of new packets by creating them in GSO-sized batches.
 
 GSO is currently only available on Linux, for kernel versions 5.0 and newer. On certain systems, GSO might still fail, which is why quic-go comes with GSO detection logic, and falls back to the non-GSO send path if GSO doesn't properly work.
 
@@ -23,16 +23,16 @@ There is no config flag to disable GSO support, and it is not expected that user
 
 Experiments have shown that QUIC transfers on high-bandwidth connections can be limited by the size of the UDP receive and send buffer. The receive buffer holds packets that have been received by the kernel, but not yet read by the application (quic-go in this case). The send buffer holds packets that have been sent by quic-go, but not sent out by the kernel. In both cases, once these buffers fill up, the kernel will drop any new incoming packet.
 
-Therefore, quic-go tries to increase the buffer size. The way to do this is OS-specific, and we currently have an implementation for Linux, Windows and macOS. However, an application is only allowed to do increase the buffer size up to a maximum value set in the kernel. Unfortunately, on Linux this value is rather small, too small for high-bandwidth QUIC transfers.
+Therefore, quic-go tries to increase the buffer size. The way to do this is OS-specific, and we currently have an implementation for Linux, Windows and macOS. However, an application is only allowed to increase the buffer size up to a maximum value set in the kernel. Unfortunately, on Linux this value is rather small, too small for high-bandwidth QUIC transfers.
 
 ### non-BSD
 
 It is recommended to increase the maximum buffer size by running:
-```
+```sh
 sysctl -w net.core.rmem_max=7340032
 sysctl -w net.core.wmem_max=7340032
 ```
-This command would increase the maximum send and the receive buffer size to roughly 7 MB. Note that these settings are not persisted across reboots.
+These commands increase the maximum send and receive buffer sizes to roughly 7 MB. Note that these settings are not persisted across reboots.
 
 ### BSD
 
@@ -40,11 +40,11 @@ Taken from: https://medium.com/@CameronSparr/increase-os-udp-buffers-to-improve-
 
 > On BSD/Darwin systems you need to add about a 15% padding to the kernel limit socket buffer. Meaning if you want a 25MB buffer (8388608 bytes) you need to set the kernel limit to 26214400*1.15 = 30146560.
 
-To update the value immediately to 7 MB, type the following commands as root:
+To update the value immediately to 7 MB, type the following command as root:
 ```sh
 sysctl -w kern.ipc.maxsockbuf=8441037
 ```
-Add the following lines to the `/etc/sysctl.conf` file to keep this setting across reboots:
+Add the following line to the `/etc/sysctl.conf` file to keep this setting across reboots:
 ```
 kern.ipc.maxsockbuf=8441037
 ```
@@ -56,9 +56,9 @@ kern.ipc.maxsockbuf=8441037
 
 ## Path MTU Discovery (DPLPMTUD)
 
-RFC 9000 requires any QUIC path to support MTUs of at least 1200 bytes, but many paths on the internet support larger MTUs, some up to 1500 bytes. On some path, even larger MTUs are possible.
+RFC 9000 requires any QUIC path to support MTUs of at least 1200 bytes, but many paths on the internet support larger MTUs, some up to 1500 bytes. On some paths, even larger MTUs are possible.
 
-Datagram Packetization Layer Path MTU Discovery (DPLPMTUD) allows a QUIC endpoint to determine the MTU available on a given path, and therefore increase the size of QUIC packets it sends. This is advantageus since there is a per-packet overhead: QUIC packet encryption, QUIC header protection, framing overhead, etc.
+Datagram Packetization Layer Path MTU Discovery (DPLPMTUD) allows a QUIC endpoint to determine the MTU available on a given path, and therefore increase the size of QUIC packets it sends. This is advantageous since there is a per-packet overhead: QUIC packet encryption, QUIC header protection, framing overhead, etc.
 
 DPLPMTUD is enabled by default. If desired, it can be disabled on a per-connection basis using the `quic.Config`:
 ```go
@@ -67,7 +67,7 @@ quic.Config{
 }
 ```
 
-DPLPMTUD works by occasionally sending larger "probe packets". If these packets are received and acknowledged, this confirms that the network path is capable of handling higher MTUs, and allows quic-go to increase the size of packets sent out. In terms of bandwidth consumption, DPLPMTUD is exceedingly cheap: over the lifetime of a connection, less than 10 probe packets are sent.
+DPLPMTUD works by occasionally sending larger "probe packets". If these packets are received and acknowledged, this confirms that the network path is capable of handling higher MTUs, and allows quic-go to increase the size of packets sent out. In terms of bandwidth consumption, DPLPMTUD is exceedingly cheap: over the lifetime of a connection, fewer than 10 probe packets are sent.
 
 ### 📝 Future Work
 

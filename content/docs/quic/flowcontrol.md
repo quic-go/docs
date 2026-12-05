@@ -11,14 +11,14 @@ This page outlines the flow control algorithms used by QUIC. Flow control ensure
 
 Flow control for data sent on streams is described in [Section 4.1 of RFC 9000](https://datatracker.ietf.org/doc/html/rfc9000#section-4.1). QUIC imposes two separate limits: 
 1. A per-stream limit, defining the maximum amount of data that can be sent on any stream.
-2. A per-connection limit, specifying the total amount of data that can sent across all streams.
+2. A per-connection limit, specifying the total amount of data that can be sent across all streams.
 
-The per-connection limit makes it possible to use relatively high per-stream limits, while avoiding to commit a large amount of memory. For example, a QUIC stack might configure a per-stream window of 5 MB and a per-connection limit of 10 MB. Even if the peer opens 100 streams at the same time, the maximum memory commitment is limit to 10 MB (and not 500 MB).
+The per-connection limit makes it possible to use relatively high per-stream limits, without committing a large amount of memory. For example, a QUIC stack might configure a per-stream window of 5 MB and a per-connection limit of 10 MB. Even if the peer opens 100 streams at the same time, the maximum memory commitment is limited to 10 MB (and not 500 MB).
 
 
 ### Limiting the Memory Commitment
 
-A malicious peer could send all stream data up the flow control limit, except for the very first byte of the stream. In that case, the receiver isn't able to consume any data, but will have to buffer the received data.
+A malicious peer could send all stream data up to the flow control limit, except for the very first byte of the stream. In that case, the receiver isn't able to consume any data, but will have to buffer the received data.
 
 This attack scenario is hard to distinguish from normal packet loss, where the packet containing the missing bytes happened to be lost. The flow control limit places an upper bound on our memory commitment (plus some overhead for the tracking data structures used).
 
@@ -46,18 +46,18 @@ quic.Config{
 
 The initial limits (`InitialStreamReceiveWindow` and `InitialConnectionReceiveWindow`) are advertised to the peer during the QUIC handshake, and apply to every new stream opened by the peer. The protocol doesn't provide a way to change these limits after completion of the handshake. 
 
-The maximum limits (`MaxStreamReceiveWindow` and `MaxConnectionReceiveWindow`) are the maximum sizes that the [auto-tuning algorithm](#auto-tuning) increases the limits to for a well-connected peer that is making of these limits.
+The maximum limits (`MaxStreamReceiveWindow` and `MaxConnectionReceiveWindow`) are the maximum sizes that the [auto-tuning algorithm](#auto-tuning) increases the limits to for a well-connected peer that is making use of these limits.
 
-The QUIC protocol allows specifying different limits for unidirectional, incoming bidirectional and outgoing bidirectional streams, quic-go currently doesn't expose configuration flags for that. The configuration flags provided apply to both streams types.
+The QUIC protocol allows specifying different limits for unidirectional, incoming bidirectional and outgoing bidirectional streams, but quic-go currently doesn't expose configuration flags for that. The configuration flags provided apply to all stream types.
 
 {{< callout type="warning" >}}
-  While this API allows setting the connection limit to a value lower than the stream limit, there are no situation where this would makes sense.
+  While this API allows setting the connection limit to a value lower than the stream limit, there is no situation where this would make sense.
 {{< /callout >}}
 
 
 ### Auto-Tuning of the Receive Window {#auto-tuning}
 
-When a stream -- or the connection in total, in case the data is distributed across multiple streams -- consumes the entire flow control (or close to that value) over any RTT, this is a sign that the flow control window might too small to allow full utilization of the available BDP.
+When a stream -- or the connection in total, in case the data is distributed across multiple streams -- consumes the entire flow control window (or close to that value) over any RTT, this is a sign that the flow control window might be too small to allow full utilization of the available BDP.
 
 In that case, the auto-tuning logic doubles the receive window. The flow control window is doubled until either the peer doesn't utilize the entire window within one RTT, or until the configured maximum value is reached.
 

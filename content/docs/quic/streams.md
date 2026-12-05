@@ -13,7 +13,7 @@ In addition to QUIC streams, application data can also be sent in so-called QUIC
 
 ## Stream Types
 
-QUIC supports both unidirectional and bidirectional streams. A unidirectional stream is a stream that the initiator can only write to (`quic.SendStream`), and the receiver can only read from (`quic.ReceiveStream`). A bidirectional stream (`quic.Stream`) allows reading from and writing to for both sides.
+QUIC supports both unidirectional and bidirectional streams. A unidirectional stream is a stream that the initiator can only write to (`quic.SendStream`), and the receiver can only read from (`quic.ReceiveStream`). A bidirectional stream (`quic.Stream`) allows both sides to read from and write to it.
 
 
 ## Accepting Streams
@@ -24,7 +24,7 @@ On the receiver side, bidirectional streams are accepted using `AcceptStream`.
 for {
   str, err := conn.AcceptStream(context.Background())
   // ... error handling
-  // handle the stream, usually in a new Go routine
+  // handle the stream, usually in a new goroutine
 }
 ```
 
@@ -34,7 +34,7 @@ for {
 for {
   str, err := conn.AcceptUniStream(context.Background())
   // ... error handling
-  // handle the stream, usually in a new Go routine
+  // handle the stream, usually in a new goroutine
 }
 ```
 
@@ -52,13 +52,13 @@ As described in [Flow Control for Streams]({{< relref "flowcontrol.md#stream-num
 str, err := conn.OpenStream()
 if errors.Is(err, &quic.StreamLimitReachedError{}) {
   // It's currently not possible to open another stream,
-  // but it might be possible later, once the peer allowed us to do so.
+  // but it might be possible later, once the peer allows us to do so.
 }
 ```
 
 To open a new unidirectional (send) stream (`quic.SendStream`), use `OpenUniStream`.
 
-`OpenStreamSync` opens a new bidirectional stream. If that's not possible due to the peer's stream limit, it blocks until the peer allows opening additional streams. In case that we're allowed to open a new stream, this methods returns right away:
+`OpenStreamSync` opens a new bidirectional stream. If that's not possible due to the peer's stream limit, it blocks until the peer allows opening additional streams. If we're allowed to open a new stream, this method returns right away:
 
 ```go
 // wait up to 5s to open a new bidirectional stream
@@ -90,18 +90,18 @@ quic-go exposes three different stream abstractions: A `quic.SendStream` and a `
 
 The `quic.SendStream` is a unidirectional stream opened by us. It implements the `io.Writer` interface. Invoking `Close` closes the stream, i.e. it sends a STREAM frame with the FIN bit set. On the receiver side, this will be surfaced as an `io.EOF` returned from the `io.Reader` once all data has been consumed. 
 
-If the application needs to abruptly stop sending data on a stream, it can do so by by calling `CancelWrite` with an application-defined error code (an unsigned 62-bit number). This call immediately halts data transmission; any pending data will not be retransmitted. On the receiver side, this is surfaced as a `*quic.StreamError` containing that error code on `stream.Read`.
+If the application needs to abruptly stop sending data on a stream, it can do so by calling `CancelWrite` with an application-defined error code (an unsigned 62-bit number). This call immediately halts data transmission; any pending data will not be retransmitted. On the receiver side, this is surfaced as a `*quic.StreamError` containing that error code on `stream.Read`.
 
 Calling `Close` after `CancelWrite` does not undo the cancellation.
 
-It is valid to call `CancelWrite` after `Close`. This immediately aborts transmission of stream data. Depending on the order in which the QUIC packets are received, the receiver will either surface this a normal or an abrupt stream termination to the application.
+It is valid to call `CancelWrite` after `Close`. This immediately aborts transmission of stream data. Depending on the order in which the QUIC packets are received, the receiver will surface this either as a normal or as an abrupt stream termination to the application.
 
 
 ### Receive Stream
 
 The `quic.ReceiveStream` is a unidirectional stream opened by the peer. It implements the `io.Reader` interface. It returns `io.EOF` once the peer has closed the stream (i.e. once we have received a STREAM frame with the FIN bit set) and all stream data has been read.
 
-In case the application is no longer interest in receiving data from a `quic.ReceiveStream`, it can ask the sender to abort data transmission by calling `CancelRead` with an application-defined error code (an unsigned 62-bit number). On the sender side, this is surfaced as a `*quic.StreamError` containing that error code on `stream.Write`.
+In case the application is no longer interested in receiving data from a `quic.ReceiveStream`, it can ask the sender to abort data transmission by calling `CancelRead` with an application-defined error code (an unsigned 62-bit number). On the sender side, this is surfaced as a `*quic.StreamError` containing that error code on `stream.Write`.
 
 
 ### Bidirectional Stream
@@ -112,9 +112,9 @@ Using QUIC streams is pretty straightforward. Conceptually, a bidirectional stre
   Calling `Close` on a `quic.Stream` closes the send side of the stream. Note that for bidirectional streams, `Close` _only_ closes the send side of the stream. It is still possible to read from the stream until the peer closes or resets the stream.
 {{< /callout >}}
 
-`CancelWrite` **only** resets the send side of the stream. It is still possible to read from the stream until the peer closes or resets the stream. Similary, `CancelRead` **only** resets the receive side of the stream, and it is still possible to write to the stream.
+`CancelWrite` **only** resets the send side of the stream. It is still possible to read from the stream until the peer closes or resets the stream. Similarly, `CancelRead` **only** resets the receive side of the stream, and it is still possible to write to the stream.
 
-A bidirectional stream is only closed once **both** the read and the write side of the stream have been either closed or reset. Only then the peer is granted a new stream according to the maximum number of concurrent streams configured via `quic.Config.MaxIncomingStreams`.
+A bidirectional stream is only closed once **both** the read and the write side of the stream have been either closed or reset. Only then is the peer granted a new stream according to the maximum number of concurrent streams configured via `quic.Config.MaxIncomingStreams`.
 
 
 ## Stream Errors

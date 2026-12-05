@@ -40,8 +40,8 @@ conn, err := ln.Accept(context.Background())
 _ = conn.Context()
 ```
 
-The context passed to `ConnContext` is closed once the QUIC connection is closed, or if the handshake fails for any reason.
-This allows applications to clean up state that might they might have created in the `ConnContext` callback (e.g. by using `context.AfterFunc`).
+The context passed to `ConnContext` is canceled once the QUIC connection is closed, or if the handshake fails for any reason.
+This allows applications to clean up state that they might have created in the `ConnContext` callback (e.g. by using `context.AfterFunc`).
 
 {{< callout type="info" >}}
   By returning an error, `ConnContext` can also be used to reject a connection attempt at a very early stage, before the QUIC handshake is started.
@@ -66,7 +66,7 @@ quic-go doesn't provide a way to close a connection without providing an error c
   The application is responsible for ensuring that all data has been delivered before closing the connection.
 {{< /callout >}}
 
-Closing the connections makes all calls associated with this connection (accepting and opening streams, reading and writing on streams, sending and receiving datagrams, etc.) return immediately. On the receiver side, the error is surfaced as a `quic.ApplicationError` as soon as it is received.
+Closing the connection makes all calls associated with this connection (accepting and opening streams, reading and writing on streams, sending and receiving datagrams, etc.) return immediately. On the receiver side, the error is surfaced as a `quic.ApplicationError` as soon as it is received.
 
 {{< callout type="warning" >}}
   If the connection is closed before the handshake completes, the error code might not be transmitted to the peer.
@@ -77,7 +77,7 @@ Closing the connections makes all calls associated with this connection (accepti
 
 ## Idle Timeouts {#idle-timeout}
 
-A QUIC connections can be closed automatically (i.e. without sending of any packets), if it is not used for a certain period of time, the so-called idle timeout. This is especially useful on mobile devices, where waking up the radio just to close a connection would be wasteful.
+A QUIC connection can be closed automatically (i.e. without sending any packets) if it is not used for a certain period of time, the so-called idle timeout. This is especially useful on mobile devices, where waking up the radio just to close a connection would be wasteful.
 
 During the handshake, both client and server advertise the longest time that they want to keep the connection alive when it is idle. Details are specified in [Section 10.1 of RFC 9000](https://datatracker.ietf.org/doc/html/rfc9000#section-10.1). The idle timeout that applies to the connection is the minimum of the two values advertised by the client and by the server, respectively.
 
@@ -110,7 +110,7 @@ This will cause a PING frame to be sent approximately every `KeepAlivePeriod` wh
 
 ## Inspecting the Error {#error-assertion}
 
-In case the peer closes the QUIC connection, all calls to open streams, accept streams, as well as all methods on streams immediately return an error. Additionally, it is set as cancellation cause of the connection context. In most cases, applications won't need to closely inspect the error returned. 
+In case the peer closes the QUIC connection, all calls to open streams, accept streams, as well as all methods on streams immediately return an error. Additionally, it is set as the cancellation cause of the connection context. In most cases, applications won't need to closely inspect the error returned. 
 
 All of these errors wrap `net.ErrClosed`, so `errors.Is(err, net.ErrClosed)` can be used to check if the connection was closed. The timeout errors (`quic.HandshakeTimeoutError` and `quic.IdleTimeoutError`) implement `net.Error`, with `Timeout()` returning `true`.
 
