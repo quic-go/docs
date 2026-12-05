@@ -1,7 +1,7 @@
 # quic-go documentation
 
-This is documentation for the [quic-go.net](https://quic-go.net), the documentation website for the quic-go project, covering:
-* [quic-go](https://github.com/quic-go/quic-go) (both the QUIC and HTTP/3 layer)
+This is the source of [quic-go.net](https://quic-go.net), the documentation website for the quic-go project, covering:
+* [quic-go](https://github.com/quic-go/quic-go) (both the QUIC and HTTP/3 layers)
 * [webtransport-go](https://github.com/quic-go/webtransport-go)
 * [masque-go](https://github.com/quic-go/masque-go)
 
