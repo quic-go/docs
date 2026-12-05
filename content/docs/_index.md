@@ -11,7 +11,7 @@ toc: true
 
 quic-go also has support for HTTP/3 ([RFC 9114](https://datatracker.ietf.org/doc/html/rfc9114)), including QPACK ([RFC 9204](https://datatracker.ietf.org/doc/html/rfc9204)) and HTTP Datagrams ([RFC 9297](https://datatracker.ietf.org/doc/html/rfc9297)).
 
-With this package, it is possible to run a Go server that serves HTTP/1.1, HTTP/2 and HTTP/3.
+With the `http3` package, it is possible to run a Go server that serves HTTP/1.1, HTTP/2 and HTTP/3.
 
 ## WebTransport
 
@@ -21,7 +21,7 @@ Support for WebTransport over HTTP/3 ([draft-ietf-webtrans-http3](https://datatr
 
 ## Proxying UDP in HTTP (CONNECT-UDP)
 
-Support for Proxying UDP in HTTP ([RFC 9298](https://datatracker.ietf.org/doc/html/rfc9298)), sometimes also called MASQUE or CONNECT-UDP,  is implemented in [masque-go](https://github.com/quic-go/masque-go).
+Support for Proxying UDP in HTTP ([RFC 9298](https://datatracker.ietf.org/doc/html/rfc9298)), sometimes also called MASQUE or CONNECT-UDP, is implemented in [masque-go](https://github.com/quic-go/masque-go).
 
 ## Proxying IP in HTTP (CONNECT-IP)
 
