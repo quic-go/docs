@@ -6,7 +6,7 @@ weight: 10
 
 [RFC 9297](https://datatracker.ietf.org/doc/rfc9297/) defines how QUIC datagrams (as defined in [RFC 9221](https://datatracker.ietf.org/doc/rfc9221/)) can be used in HTTP.
 
-All HTTP Datagrams are associated with an HTTP request. Datagrams can only be sent with an HTTP request methods that explicitly supports them. For example, the GET and POST methods can't be used for HTTP Datagrams.
+All HTTP Datagrams are associated with an HTTP request. Datagrams can only be sent with HTTP request methods that explicitly support them. For example, the GET and POST methods can't be used for HTTP Datagrams.
 
 ## On the Server Side
 
@@ -39,13 +39,13 @@ http.HandleFunc("/datagrams", func(w http.ResponseWriter, r *http.Request) {
 })
 ```
 
-After HTTP datagram has been verified, it is possible to "take over" the stream by type-asserting the `http.ResponseWriter` to an `http3.HTTPStreamer` and calling the `HTTPStream` method. The returned `http3.Stream` has two methods, `SendDatagram` and `ReceiveDatagram`, to send and receive datagrams, respectively.
+After HTTP datagram support has been verified, it is possible to "take over" the stream by type-asserting the `http.ResponseWriter` to an `http3.HTTPStreamer` and calling the `HTTPStream` method. The returned `http3.Stream` has two methods, `SendDatagram` and `ReceiveDatagram`, to send and receive datagrams, respectively.
 
 `HTTPStream` doesn't send the response header. It is sent by flushing the `http.ResponseWriter`, either before or after calling `HTTPStream`. Writes to the stream fail until the response header has been sent, and must not be made while the `http.ResponseWriter` is being flushed.
 
 Once `HTTPStream` has been called, the stream behaves akin to a [QUIC Stream]({{< relref "../quic/streams.md" >}}) in terms of reads, writes and stream cancellations.
 
-The `http3.Stream` still applies HTTP/3 DATA framing to reads and writes. The Capsule protocol defined in [section 3 of RFC 9297](https://datatracker.ietf.org/doc/html/rfc9297#section-3) sends capsules inside these DATA frames.
+The `http3.Stream` still applies HTTP/3 DATA framing to reads and writes. The Capsule protocol defined in [Section 3 of RFC 9297](https://datatracker.ietf.org/doc/html/rfc9297#section-3) sends capsules inside these DATA frames.
 
 
 Continuing the code sample from above:
@@ -81,7 +81,7 @@ On the client side, the client needs to use an `http3.ClientConn` from the `http
 
 The `http3.ClientConn` manages a single QUIC connection to a remote server.
 
-The client is required to check that the server enabled HTTP datagrams support by checking the SETTINGS:
+The client is required to check that the server enabled HTTP datagram support by checking the SETTINGS:
 
 ```go
 // ... dial a quic.Conn to the target server

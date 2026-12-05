@@ -4,7 +4,7 @@ toc: true
 weight: 2
 ---
 
-This package provides a `http.RoundTripper` implementation that can be used on the `http.Client`:
+The `http3` package provides an `http.RoundTripper` implementation that can be used on the `http.Client`:
 
 ```go
 tr := &http3.Transport{
@@ -43,16 +43,16 @@ This gives the application more fine-grained control over the configuration of t
 
 ## Running Client and Server on the Same Socket
 
-Since QUIC demultiplexes packets based on their connection IDs, it is possible allows running a QUIC server and client on the same UDP socket. This also works when using HTTP/3: HTTP requests can be sent from the same socket that a server is listening on.
+Since QUIC demultiplexes packets based on their connection IDs, it is possible to run a QUIC server and client on the same UDP socket. This also works when using HTTP/3: HTTP requests can be sent from the same socket that a server is listening on.
 
 To achieve this using this package, first initialize a single `quic.Transport`, and pass a `*quic.EarlyListener` obtained from that transport to `http3.Server.ServeListener`, and use the `DialEarly` function of the transport as the `Dial` function for the `http3.Transport`.
 
 ## Using 0-RTT
 
-The use of 0-RTT was not anticipated by Go's standard library, and Go doesn't have 0-RTT support, neither in its `crypto/tls` nor in its `net/http` implementation (not even for TLS 1.3 on top of TCP). The `http3` package therefore defines two new request methods: `http3.MethodGet0RTT` for GET requests and `http3.MethodHead0RTT` for HEAD requests.
+The use of 0-RTT was not anticipated by Go's standard library, and Go doesn't have 0-RTT support in either its `crypto/tls` or its `net/http` implementation (not even for TLS 1.3 on top of TCP). The `http3` package therefore defines two new request methods: `http3.MethodGet0RTT` for GET requests and `http3.MethodHead0RTT` for HEAD requests.
 
 {{< callout type="warning" >}}
-  Support for the "Early-Data" header field, as well as the "Too Early" status code (425) defined in [RFC 8470](https://datatracker.ietf.org/doc/html/rfc8470#section-5.2) is not yet implemented. See [📝 Future Work](#future-work).
+  Support for the "Early-Data" header field, as well as the "Too Early" status code (425) defined in [RFC 8470](https://datatracker.ietf.org/doc/html/rfc8470#section-5.2), is not yet implemented. See [📝 Future Work](#future-work).
 {{< /callout >}}
 
 It is the application's responsibility to make sure that it is actually safe to send a request in 0-RTT, as outlined in [Security Properties of 0-RTT]({{< relref "../quic/client.md#0rtt-security" >}}). Requests sent in 0-RTT can be replayed on a new connection by an on-path attacker, so 0-RTT should only be used for idempotent requests. [RFC 8470](https://datatracker.ietf.org/doc/html/rfc8470) defines some guidance on how to use 0-RTT in HTTP.

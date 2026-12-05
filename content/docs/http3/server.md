@@ -6,7 +6,7 @@ weight: 1
 
 ## Using `ListenAndServeQUIC`
 
-The easiest way to start an HTTP/3 server is using
+The easiest way to start an HTTP/3 server is to use `http3.ListenAndServeQUIC`:
 ```go
 mux := http.NewServeMux()
 // ... add HTTP handlers to mux ...
@@ -14,7 +14,7 @@ mux := http.NewServeMux()
 http3.ListenAndServeQUIC("0.0.0.0:443", "/path/to/cert", "/path/to/key", mux)
 ```
 
-## Setting up a `http3.Server`
+## Setting up an `http3.Server`
 
 For more configurability, set up an `http3.Server` explicitly:
 ```go
@@ -43,7 +43,7 @@ err := server.ServeListener(ln)
 
 ### Demultiplexing non-HTTP Protocols
 
-Alternatively, it is also possible to pass fully established QUIC connections to the HTTP/3 server. This is useful if the QUIC serves both HTTP/3 and other protocols. Connection can then be demultiplexed using the ALPN value (via `NextProtos` in the `tls.Config`).
+Alternatively, it is also possible to pass fully established QUIC connections to the HTTP/3 server. This is useful if the QUIC listener serves both HTTP/3 and other protocols. Connections can then be demultiplexed using the ALPN value (via `NextProtos` in the `tls.Config`).
 ```go
 tr := quic.Transport{Conn: conn}
 tlsConf := http3.ConfigureTLSConfig(&tls.Config{})  // use your tls.Config here
@@ -66,7 +66,7 @@ for {
 
 ## Advertising HTTP/3 via Alt-Svc
 
-An HTTP/1.1 or HTTP/2 server can advertise that it is also offering the same resources on HTTP/3 using [HTTP Alternative Services](https://datatracker.ietf.org/doc/html/rfc7838#section-3) (Alt-Svc) header field. [Section 3.1.1 of RFC 9114](https://datatracker.ietf.org/doc/html/rfc9114#section-3.1.1) specifies how to use this field to advertise support for HTTP/3.
+An HTTP/1.1 or HTTP/2 server can advertise that it is also offering the same resources on HTTP/3 using the [HTTP Alternative Services](https://datatracker.ietf.org/doc/html/rfc7838#section-3) (Alt-Svc) header field. [Section 3.1.1 of RFC 9114](https://datatracker.ietf.org/doc/html/rfc9114#section-3.1.1) specifies how to use this field to advertise support for HTTP/3.
 
 This allows HTTP clients to discover support for HTTP/3. Clients may still continue using the existing HTTP connection on top of TCP, but might decide to connect via QUIC the next time.
 
@@ -86,7 +86,7 @@ handler := http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 
 ### Reverse-Proxying
 
-If the HTTP/3 server is located behind an L4 reverse proxy, it might be listening on a different UDP port than the port that is exposed to the internet. To accomodate for this common scenario, the external port can be configured using the `Port` field of the `http3.Server`:
+If the HTTP/3 server is located behind an L4 reverse proxy, it might be listening on a different UDP port than the port that is exposed to the internet. To accommodate this common scenario, the external port can be configured using the `Port` field of the `http3.Server`:
 ```go
 server := http3.Server{
 	Port: 443, // SetQUICHeaders will now generate the Alt-Svc header for port 443
