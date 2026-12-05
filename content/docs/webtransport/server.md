@@ -6,7 +6,7 @@ weight: 1
 
 When a client establishes a new WebTransport session it:
 1. First establishes an HTTP/3 connection to the server.
-2. It sends an HTTP request (using the Extended CONNECT protocol) to the server, requesting to establish a WebTransport session.
+2. Sends an HTTP request (using the Extended CONNECT protocol) to the server, requesting to establish a WebTransport session.
 
 ## Accepting a WebTransport Session
 
@@ -23,8 +23,8 @@ To accept the Extended CONNECT request, the application needs to define an HTTP 
 ```go
 s := webtransport.Server{
     H3: &http3.Server{
-      Addr: ":443",
-      TLSConfig: http3.ConfigureTLSConfig(&tls.Config{}), // use your tls.Config here
+        Addr:      ":443",
+        TLSConfig: http3.ConfigureTLSConfig(&tls.Config{}), // use your tls.Config here
     },
 }
 
@@ -90,7 +90,7 @@ Applications can change this default behavior by setting the `webtransport.Serve
 s := webtransport.Server{
     H3: &http3.Server{Addr: ":443"},
     CheckOrigin: func(r *http.Request) bool {
-      // custom validation logic
+        // custom validation logic
     },
 }
 ```
