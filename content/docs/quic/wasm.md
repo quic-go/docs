@@ -4,35 +4,35 @@ toc: true
 weight: 99
 ---
 
-It is possible to compile an application using quic-go to WASM.
+It is possible to compile an application using quic-go to WASM (`GOOS=wasip1` and `GOOS=js`).
 
-Since the `wasip1` API [lacks support](https://go.dev/blog/wasi) for network sockets, it's necessary to create the UDP socket using the [WASI socket extension](https://github.com/dispatchrun/net).
+## UDP Sockets
 
+The Go standard library doesn't provide UDP sockets on WASM. Instead, the `net` package uses an in-process fake network. This means that `quic.ListenAddr` and `quic.DialAddr` don't return an error, but packets never leave the process.
+
+The application needs to create the UDP socket using the socket API of the WASM runtime, and pass it to a [`quic.Transport`]({{< relref path="transport.md" >}}):
 
 ```go
-import "github.com/stealthrocket/net/wasip1"
+var udpConn net.PacketConn // created using the runtime's socket API
 
-conn, err := wasip1.ListenPacket("udp", "127.0.0.1:443")
-// ... handle error ...
-ln, err := quic.Listen(conn, <tls.Config>, <quic.Config>)
+tr := &quic.Transport{Conn: udpConn}
+ln, err := tr.Listen(<tls.Config>, <quic.Config>)
+// or, when dialing:
+conn, err := tr.Dial(ctx, <server address>, <tls.Config>, <quic.Config>)
 ```
 
-Note that `wasip1.ListenPacket` returns a `net.PacketConn`, not a `*net.UDPConn`, which means that quic-go won't be able to use [optimizations]({{< relref path="optimizations.md" >}}) like GSO or ECN.
+The `wasip1` API [lacks support](https://go.dev/blog/wasi) for UDP sockets, so this requires a runtime-specific extension, for example:
 
-The code can then be compiled to wasm and run using [`wasirun`](https://github.com/dispatchrun/wasi-go):
-```sh
-GOOS=wasip1 GOARCH=wasm go build -o myapp
-wasirun ./myapp
-```
+* [wasinet](https://github.com/egdaemon/wasinet) creates UDP sockets using host functions, which the application embedding [wazero](https://wazero.io) registers.
+* The [WASIX fork of the Go toolchain](https://github.com/wasix-org/go) implements the `net` package using [Wasmer](https://wasmer.io)'s WASIX sockets. With this toolchain, `quic.ListenAddr` and `quic.DialAddr` work as usual. Note that the fork might not support the Go versions required by quic-go.
 
-It is currently not possible to use `wasmedge`, since it [doesn't allow](https://github.com/dispatchrun/net/issues/34) sending of UDP datagrams.
+These are third-party projects, and quic-go is not tested with them.
+
+WASI 0.2 and 0.3 define a socket API, but Go doesn't support them (see [golang/go#77141](https://github.com/golang/go/issues/77141)).
+
+In the browser (`GOOS=js`), the [Direct Sockets API](https://wicg.github.io/direct-sockets/) provides UDP sockets, but only to Isolated Web Apps in Chrome.
 
 
 ## Limitations
 
-It is not possible to use convenience functions like `quic.ListenAddr` and `quic.DialAddr`, since these functions create the UDP socket using the standard library `net` package.
-
-
-## 📝 Future Work
-
-* Improve WASM support: [#4524](https://github.com/quic-go/quic-go/issues/4524)
+On WASM, quic-go can't use [optimizations]({{< relref path="optimizations.md" >}}) like GSO and ECN. Since it can't set the DF bit, Path MTU Discovery is disabled as well.
