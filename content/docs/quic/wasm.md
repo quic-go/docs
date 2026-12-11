@@ -8,7 +8,7 @@ It is possible to compile an application using quic-go to WASM (`GOOS=wasip1` an
 
 ## UDP Sockets
 
-The Go standard library doesn't provide UDP sockets on WASM. Instead, the `net` package uses an in-process fake network. This means that `quic.ListenAddr` and `quic.DialAddr` don't return an error, but packets never leave the process.
+The Go standard library doesn't provide UDP sockets on WASM. The `net` package only implements an in-process fake network, meant for running tests, so `quic.ListenAddr` and `quic.DialAddr` can't communicate with other hosts.
 
 The application needs to create the UDP socket using the socket API of the WASM runtime, and pass it to a [`quic.Transport`]({{< relref path="transport.md" >}}):
 
