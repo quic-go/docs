@@ -82,7 +82,7 @@ If there is no overlap between the client's offered protocols and the server's `
 
 ## Origin Validation
 
-By default, the `Upgrade` function checks that the client's request origin matches the host of the server. This prevents cross-site request forgery (CSRF) attacks, where an attacker could use a malicious web page to establish a WebTransport connection to a vulnerable application, with the application processing the connection as if it were part of the victim user's session.
+By default, the `Upgrade` function checks that the host in the request's `Origin` header matches the host the request was sent to (the `:authority` pseudo-header, available as `http.Request.Host`). This prevents cross-site request forgery (CSRF) attacks, where an attacker could use a malicious web page to establish a WebTransport connection to a vulnerable application, with the application processing the connection as if it were part of the victim user's session. Requests without an `Origin` header (usually sent by non-browser clients) are accepted.
 
 Applications can change this default behavior by setting the `webtransport.Server.CheckOrigin` callback:
 
