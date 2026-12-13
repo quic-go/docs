@@ -8,7 +8,7 @@
 &lt;h2 data-hextra-search-id="uri-templates"&gt;URI Templates&lt;span class="hx:absolute hx:-mt-20" id="uri-templates"&gt;&lt;/span&gt;
 &lt;a href="#uri-templates" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;HTTP clients are configured to use a CONNECT-UDP proxy with a URI Template (&lt;a href="https://datatracker.ietf.org/doc/html/rfc6570" target="_blank" rel="noopener"&gt;RFC 6570&lt;/a&gt;).
 This URI template encodes the target host and port number.&lt;/p&gt;
-&lt;p&gt;For example, for a proxy running on &lt;code&gt;https://proxy.example.com&lt;/code&gt;, these are possible URI templates:&lt;/p&gt;
+&lt;p&gt;For example, for a proxy running on &lt;code&gt;https://proxy.example.org:4443&lt;/code&gt;, these are possible URI templates:&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;&lt;code&gt;https://proxy.example.org:4443/masque?h={target_host}&amp;amp;p={target_port}&lt;/code&gt;&lt;/li&gt;
 &lt;li&gt;&lt;code&gt;https://proxy.example.org:4443/masque/{target_host}/{target_port}&lt;/code&gt;&lt;/li&gt;
