@@ -1,6 +1,9 @@
-/* Code blocks: neutral background, hairline border, more line height */
-.content .hextra-code-block pre,
-.content pre:not(.mermaid) {
+/*
+ * Code blocks: neutral background, hairline border, more line height.
+ * Selectors start with :root to win over Hextra's unlayered rules on specificity, not source order.
+ */
+:root .content .hextra-code-block pre,
+:root .content pre:not(.mermaid) {
   padding: 0.875rem 1.125rem;
   border: 1px solid #e4e7ec;
   border-radius: 0.5rem;
@@ -9,18 +12,18 @@
   font-weight: 400;
   line-height: 1.6;
 }
-.dark .content .hextra-code-block pre,
-.dark .content pre:not(.mermaid) {
+:root.dark .content .hextra-code-block pre,
+:root.dark .content pre:not(.mermaid) {
   border-color: rgb(255 255 255 / 0.08);
   background-color: #161618;
 }
 @media (prefers-contrast: more) {
-  .content .hextra-code-block pre,
-  .content pre:not(.mermaid) {
+  :root .content .hextra-code-block pre,
+  :root .content pre:not(.mermaid) {
     border-color: #818b98;
   }
-  .dark .content .hextra-code-block pre,
-  .dark .content pre:not(.mermaid) {
+  :root.dark .content .hextra-code-block pre,
+  :root.dark .content pre:not(.mermaid) {
     border-color: rgb(255 255 255 / 0.4);
   }
 }
@@ -58,13 +61,13 @@ html:not(.dark) .highlight .chroma :is(.nx, .n, .o, .p, .w, .na, .nn, .nl, .nt, 
 }
 
 /* Dark syntax colors: keep Hextra's (GitHub dark), without bold, italics or colored operators */
-.dark .highlight .chroma :is(.k, .kc, .kd, .kn, .kp, .kr, .kt, .nf, .nc) {
+:root.dark .highlight .chroma :is(.k, .kc, .kd, .kn, .kp, .kr, .kt, .nf, .nc) {
   font-weight: 400;
 }
-.dark .highlight .chroma :is(.o, .ow) {
+:root.dark .highlight .chroma :is(.o, .ow) {
   color: inherit;
   font-weight: 400;
 }
-.dark .highlight .chroma :is(.c, .ch, .cm, .c1, .cs, .cp, .cpf) {
+:root.dark .highlight .chroma :is(.c, .ch, .cm, .c1, .cs, .cp, .cpf) {
   font-style: normal;
 }
