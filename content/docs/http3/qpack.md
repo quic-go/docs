@@ -12,6 +12,6 @@ While the current implementation is a fully interoperable implementation of the 
 
 If you think that your application would benefit from higher compression efficiency, or if you're interested in contributing improvements here, please let us know in [#2424](https://github.com/quic-go/quic-go/issues/2424).
 
-## 📝 Future Work
+## Future Work
 
 * Add support for the QPACK dynamic table: [#2424](https://github.com/quic-go/quic-go/issues/2424) and [qpack#33](https://github.com/quic-go/qpack/issues/33)

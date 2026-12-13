@@ -67,7 +67,7 @@ req, err := masque.NewRequest(ctx, template, "quic-go.net:443")
 conn, rsp, err := cconn.Dial(req)
 ```
 
-## 📝 Future Work
+## Future Work
 
 * Connection Statistics: [#59](https://github.com/quic-go/masque-go/issues/59)
 * Proxying a UDP Listener: [#64](https://github.com/quic-go/masque-go/issues/64)

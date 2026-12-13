@@ -98,7 +98,7 @@ The `net.UDPConn` passed to `ProxyConnectedSocket` is closed by the proxy after 
 
 
 
-## 📝 Future Work 
+## Future Work
 
 * Unconnected UDP sockets: [#3](https://github.com/quic-go/masque-go/issues/3)
 * Use GSO and GRO to speed up UDP packet processing: [#31](https://github.com/quic-go/masque-go/issues/31) and [#32](https://github.com/quic-go/masque-go/issues/32)

@@ -147,6 +147,6 @@ if _, ok := errors.AsType[*quic.StatelessResetError](err); ok {
 * `quic.TransportError`: Can indicate a QUIC protocol violation, a rejected connection attempt (e.g. `CONNECTION_REFUSED`), or a TLS handshake error.
 * `quic.ApplicationError`: Happens when the remote decides to close the connection, see above.
 
-## 📝 Future Work
+## Future Work
 
 * Better Configuration of Keep-Alives: [#4382](https://github.com/quic-go/quic-go/issues/4382)

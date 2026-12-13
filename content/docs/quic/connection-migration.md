@@ -80,6 +80,6 @@ In TCP, this is an irrecoverable event since the 4-tuple has changed. However, Q
 Neither the client nor the server can predict when a NAT rebinding will happen. When the server receives a packet for an existing connection from a new IP address and port, it probes the path to ensure that the client is still reachable. quic-go handles this automatically, so no action is needed from the application.
 
 
-## 📝 Future Work
+## Future Work
 
 * Support for Preferred Address: [#4965](https://github.com/quic-go/quic-go/issues/4965)
