@@ -15,7 +15,7 @@ To create a CONNECT-UDP proxy server, the following steps are necessary:
 HTTP clients are configured to use a CONNECT-UDP proxy with a URI Template ([RFC 6570](https://datatracker.ietf.org/doc/html/rfc6570)).
 This URI template encodes the target host and port number.
 
-For example, for a proxy running on `https://proxy.example.com`, these are possible URI templates:
+For example, for a proxy running on `https://proxy.example.org:4443`, these are possible URI templates:
 * `https://proxy.example.org:4443/masque?h={target_host}&p={target_port}`
 * `https://proxy.example.org:4443/masque/{target_host}/{target_port}`
 
