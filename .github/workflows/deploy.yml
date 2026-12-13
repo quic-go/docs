@@ -22,6 +22,8 @@ jobs:
           extended: true
       - name: Build
         run: hugo --minify -d build
+      - name: Check that custom.css still matches Hextra's markup
+        run: python3 .github/scripts/check-custom-css.py assets/css/custom.css build
       - name: Push build results to separate branch # purely for debuggability
         if: ${{ github.event_name == 'push' }}
         uses: peaceiris/actions-gh-pages@84c30a85c19949d7eee79c4ff27748b70285e453 # v4.1.0
