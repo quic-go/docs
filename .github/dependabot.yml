@@ -8,3 +8,6 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+    allow:
+      # Hugo marks modules as indirect in go.mod.
+      - dependency-type: "all"
