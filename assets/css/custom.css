@@ -71,3 +71,30 @@ html:not(.dark) .highlight .chroma :is(.nx, .n, .o, .p, .w, .na, .nn, .nl, .nt, 
 :root.dark .highlight .chroma :is(.c, .ch, .cm, .c1, .cs, .cp, .cpf) {
   font-style: normal;
 }
+
+/*
+ * GitHub-style alerts: a colored rule and title instead of a filled box.
+ * Selectors start with :root to win over Hextra's unlayered rules on specificity, not source order.
+ */
+:root .content .hextra-alert {
+  padding: 0.25rem 0 0.25rem 1rem;
+  border: 0;
+  border-left: 3px solid var(--qg-alert, #6b7280);
+  border-radius: 0;
+  background: none;
+  color: inherit;
+}
+:root .content .hextra-alert .hextra-alert-title {
+  color: var(--qg-alert, #6b7280);
+  font-weight: 600;
+}
+.content .hextra-alert[data-alert=note] { --qg-alert: #0969da; }
+.content .hextra-alert[data-alert=tip] { --qg-alert: #1a7f37; }
+.content .hextra-alert[data-alert=important] { --qg-alert: #8250df; }
+.content .hextra-alert[data-alert=warning] { --qg-alert: #9a6700; }
+.content .hextra-alert[data-alert=caution] { --qg-alert: #cf222e; }
+.dark .content .hextra-alert[data-alert=note] { --qg-alert: #4493f8; }
+.dark .content .hextra-alert[data-alert=tip] { --qg-alert: #3fb950; }
+.dark .content .hextra-alert[data-alert=important] { --qg-alert: #ab7df8; }
+.dark .content .hextra-alert[data-alert=warning] { --qg-alert: #d29922; }
+.dark .content .hextra-alert[data-alert=caution] { --qg-alert: #f85149; }
