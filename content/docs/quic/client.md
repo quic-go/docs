@@ -148,7 +148,7 @@ if errors.Is(err, quic.Err0RTTRejected) {
 ```
 
 
-## 📝 Future Work
+## Future Work
 
 * Mitigate [Performance Impact of Large Certificates]({{< relref "server.md#cert-size" >}}) by sending two ClientHellos: [#3775](https://github.com/quic-go/quic-go/issues/3775)
 * Happy Eyeballs for `DialAddr`: [#3772](https://github.com/quic-go/quic-go/issues/3772)

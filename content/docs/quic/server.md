@@ -165,6 +165,6 @@ used0RTT := conn.ConnectionState().Used0RTT
 ```
 
 
-## 📝 Future Work
+## Future Work
 
 * Call `GetConfigForClient` after processing the ClientHello: [#3862](https://github.com/quic-go/quic-go/issues/3862)

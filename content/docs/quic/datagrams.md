@@ -26,7 +26,7 @@ msg, err := conn.ReceiveDatagram(context.Background())
 
 Note that this code path is currently not optimized. It works for datagrams that are sent occasionally, but it doesn't achieve the same throughput as writing data on a stream.
 
-## 📝 Future Work
+## Future Work
 
 * general performance improvements in the DATAGRAM send and receive path
 * introduce an API to query the current DATAGRAM size limit: [#4259](https://github.com/quic-go/quic-go/issues/4259)
