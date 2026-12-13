@@ -1,0 +1,73 @@
+/*
+ * Code blocks: neutral background, hairline border, more line height.
+ * Selectors start with :root to win over Hextra's unlayered rules on specificity, not source order.
+ */
+:root .content .hextra-code-block pre,
+:root .content pre:not(.mermaid) {
+  padding: 0.875rem 1.125rem;
+  border: 1px solid #e4e7ec;
+  border-radius: 0.5rem;
+  background-color: #f8f9fb;
+  font-size: 0.84375rem;
+  font-weight: 400;
+  line-height: 1.6;
+}
+:root.dark .content .hextra-code-block pre,
+:root.dark .content pre:not(.mermaid) {
+  border-color: rgb(255 255 255 / 0.08);
+  background-color: #161618;
+}
+@media (prefers-contrast: more) {
+  :root .content .hextra-code-block pre,
+  :root .content pre:not(.mermaid) {
+    border-color: #818b98;
+  }
+  :root.dark .content .hextra-code-block pre,
+  :root.dark .content pre:not(.mermaid) {
+    border-color: rgb(255 255 255 / 0.4);
+  }
+}
+
+/*
+ * Light syntax colors, following GitHub's current light theme.
+ * Hextra's light theme uses the old GitHub colors, with bold keywords.
+ * Comments use GitHub's darker muted color to meet WCAG AA on the code background.
+ */
+html:not(.dark) .highlight .chroma {
+  color: #1f2328;
+}
+html:not(.dark) .highlight .chroma :is(.k, .kc, .kd, .kn, .kp, .kr, .kt, .ow) {
+  color: #cf222e;
+  font-weight: 400;
+}
+html:not(.dark) .highlight .chroma :is(.nf, .fm, .nc, .nd) {
+  color: #8250df;
+  font-weight: 400;
+}
+html:not(.dark) .highlight .chroma :is(.s, .sa, .sb, .sc, .dl, .sd, .s2, .se, .sh, .si, .sx, .sr, .s1, .ss) {
+  color: #0a3069;
+}
+html:not(.dark) .highlight .chroma :is(.m, .mb, .mf, .mh, .mi, .il, .mo, .no, .bp, .nb, .nv, .vc, .vg) {
+  color: #0550ae;
+}
+html:not(.dark) .highlight .chroma :is(.c, .ch, .cm, .c1, .cs, .cp, .cpf, .go, .gp, .gh, .gu) {
+  color: #59636e;
+  font-style: normal;
+  font-weight: 400;
+}
+html:not(.dark) .highlight .chroma :is(.nx, .n, .o, .p, .w, .na, .nn, .nl, .nt, .vi) {
+  color: inherit;
+  font-weight: 400;
+}
+
+/* Dark syntax colors: keep Hextra's (GitHub dark), without bold, italics or colored operators */
+:root.dark .highlight .chroma :is(.k, .kc, .kd, .kn, .kp, .kr, .kt, .nf, .nc) {
+  font-weight: 400;
+}
+:root.dark .highlight .chroma :is(.o, .ow) {
+  color: inherit;
+  font-weight: 400;
+}
+:root.dark .highlight .chroma :is(.c, .ch, .cm, .c1, .cs, .cp, .cpf) {
+  font-style: normal;
+}
