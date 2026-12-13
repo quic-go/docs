@@ -129,8 +129,8 @@ data-copied-label="Copied!"
 &lt;/button&gt;
 &lt;/div&gt;
 &lt;/div&gt;
-&lt;h2 data-hextra-search-id="-future-work"&gt;📝 Future Work&lt;span class="hx:absolute hx:-mt-20" id="-future-work"&gt;&lt;/span&gt;
-&lt;a href="#-future-work" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;ul&gt;
+&lt;h2 data-hextra-search-id="future-work"&gt;Future Work&lt;span class="hx:absolute hx:-mt-20" id="future-work"&gt;&lt;/span&gt;
+&lt;a href="#future-work" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;ul&gt;
 &lt;li&gt;Compatible Version Negotiation &lt;a href="https://datatracker.ietf.org/doc/html/rfc9368" target="_blank" rel="noopener"&gt;RFC 9368&lt;/a&gt;: &lt;a href="https://github.com/quic-go/quic-go/issues/3640" target="_blank" rel="noopener"&gt;#3640&lt;/a&gt;&lt;/li&gt;
 &lt;/ul&gt;</description></item><item><title>Running a QUIC Server</title><link>https://quic-go.net/docs/quic/server/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://quic-go.net/docs/quic/server/</guid><description>
 &lt;h2 data-hextra-search-id="using-a-quictransport"&gt;Using a &lt;code&gt;quic.Transport&lt;/code&gt;&lt;span class="hx:absolute hx:-mt-20" id="using-a-quictransport"&gt;&lt;/span&gt;
@@ -320,8 +320,8 @@ data-copied-label="Copied!"
 &lt;/button&gt;
 &lt;/div&gt;
 &lt;/div&gt;
-&lt;h2 data-hextra-search-id="-future-work"&gt;📝 Future Work&lt;span class="hx:absolute hx:-mt-20" id="-future-work"&gt;&lt;/span&gt;
-&lt;a href="#-future-work" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;ul&gt;
+&lt;h2 data-hextra-search-id="future-work"&gt;Future Work&lt;span class="hx:absolute hx:-mt-20" id="future-work"&gt;&lt;/span&gt;
+&lt;a href="#future-work" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;ul&gt;
 &lt;li&gt;Call &lt;code&gt;GetConfigForClient&lt;/code&gt; after processing the ClientHello: &lt;a href="https://github.com/quic-go/quic-go/issues/3862" target="_blank" rel="noopener"&gt;#3862&lt;/a&gt;&lt;/li&gt;
 &lt;/ul&gt;</description></item><item><title>Running a QUIC Client</title><link>https://quic-go.net/docs/quic/client/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://quic-go.net/docs/quic/client/</guid><description>
 &lt;h2 data-hextra-search-id="using-a-quictransport"&gt;Using a &lt;code&gt;quic.Transport&lt;/code&gt;&lt;span class="hx:absolute hx:-mt-20" id="using-a-quictransport"&gt;&lt;/span&gt;
@@ -492,8 +492,8 @@ data-copied-label="Copied!"
 &lt;/button&gt;
 &lt;/div&gt;
 &lt;/div&gt;
-&lt;h2 data-hextra-search-id="-future-work"&gt;📝 Future Work&lt;span class="hx:absolute hx:-mt-20" id="-future-work"&gt;&lt;/span&gt;
-&lt;a href="#-future-work" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;ul&gt;
+&lt;h2 data-hextra-search-id="future-work"&gt;Future Work&lt;span class="hx:absolute hx:-mt-20" id="future-work"&gt;&lt;/span&gt;
+&lt;a href="#future-work" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;ul&gt;
 &lt;li&gt;Mitigate &lt;a href="https://quic-go.net/docs/quic/server/#cert-size"&gt;Performance Impact of Large Certificates&lt;/a&gt; by sending two ClientHellos: &lt;a href="https://github.com/quic-go/quic-go/issues/3775" target="_blank" rel="noopener"&gt;#3775&lt;/a&gt;&lt;/li&gt;
 &lt;li&gt;Happy Eyeballs for &lt;code&gt;DialAddr&lt;/code&gt;: &lt;a href="https://github.com/quic-go/quic-go/issues/3772" target="_blank" rel="noopener"&gt;#3772&lt;/a&gt;&lt;/li&gt;
 &lt;/ul&gt;</description></item><item><title>QUIC Connection</title><link>https://quic-go.net/docs/quic/connection/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://quic-go.net/docs/quic/connection/</guid><description>
@@ -673,8 +673,8 @@ data-copied-label="Copied!"
 &lt;li&gt;&lt;code&gt;quic.TransportError&lt;/code&gt;: Can indicate a QUIC protocol violation, a rejected connection attempt (e.g. &lt;code&gt;CONNECTION_REFUSED&lt;/code&gt;), or a TLS handshake error.&lt;/li&gt;
 &lt;li&gt;&lt;code&gt;quic.ApplicationError&lt;/code&gt;: Happens when the remote decides to close the connection, see above.&lt;/li&gt;
 &lt;/ul&gt;
-&lt;h2 data-hextra-search-id="-future-work"&gt;📝 Future Work&lt;span class="hx:absolute hx:-mt-20" id="-future-work"&gt;&lt;/span&gt;
-&lt;a href="#-future-work" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;ul&gt;
+&lt;h2 data-hextra-search-id="future-work"&gt;Future Work&lt;span class="hx:absolute hx:-mt-20" id="future-work"&gt;&lt;/span&gt;
+&lt;a href="#future-work" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;ul&gt;
 &lt;li&gt;Better Configuration of Keep-Alives: &lt;a href="https://github.com/quic-go/quic-go/issues/4382" target="_blank" rel="noopener"&gt;#4382&lt;/a&gt;&lt;/li&gt;
 &lt;/ul&gt;</description></item><item><title>QUIC Streams</title><link>https://quic-go.net/docs/quic/streams/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://quic-go.net/docs/quic/streams/</guid><description>
 &lt;p&gt;QUIC is a stream-multiplexed transport. A QUIC connection fundamentally differs from the &lt;code&gt;net.Conn&lt;/code&gt; and the &lt;code&gt;net.PacketConn&lt;/code&gt; interface defined in the standard library.&lt;/p&gt;
@@ -902,8 +902,8 @@ data-copied-label="Copied!"
 &lt;/div&gt;
 &lt;/div&gt;</description></item><item><title>Congestion Control</title><link>https://quic-go.net/docs/quic/congestion-control/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://quic-go.net/docs/quic/congestion-control/</guid><description>
 &lt;p&gt;A congestion controller aims to regulate network traffic to prevent overloading the network, ensuring efficient data transmission while minimizing packet loss and delays. QUIC implementations have the flexibility to explore innovative congestion control algorithms. Currently, quic-go implements a NewReno-based congestion controller following &lt;a href="https://datatracker.ietf.org/doc/html/rfc9002#section-7" target="_blank" rel="noopener"&gt;Section 7 of RFC 9002&lt;/a&gt;, with a few modifications: it uses hybrid slow start (HyStart), a larger initial congestion window, a less aggressive reduction of the congestion window on packet loss, and it undoes reductions caused by spurious loss detection. It doesn&amp;rsquo;t implement persistent congestion detection (&lt;a href="https://datatracker.ietf.org/doc/html/rfc9002#section-7.6" target="_blank" rel="noopener"&gt;Section 7.6 of RFC 9002&lt;/a&gt;) yet.&lt;/p&gt;
-&lt;h2 data-hextra-search-id="-future-work"&gt;📝 Future Work&lt;span class="hx:absolute hx:-mt-20" id="-future-work"&gt;&lt;/span&gt;
-&lt;a href="#-future-work" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;ul&gt;
+&lt;h2 data-hextra-search-id="future-work"&gt;Future Work&lt;span class="hx:absolute hx:-mt-20" id="future-work"&gt;&lt;/span&gt;
+&lt;a href="#future-work" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;ul&gt;
 &lt;li&gt;Implement L4S / &lt;a href="https://datatracker.ietf.org/doc/draft-briscoe-iccrg-prague-congestion-control/" target="_blank" rel="noopener"&gt;Prague&lt;/a&gt;: &lt;a href="https://github.com/quic-go/quic-go/issues/4002" target="_blank" rel="noopener"&gt;#4002&lt;/a&gt;&lt;/li&gt;
 &lt;li&gt;Implement &lt;a href="https://datatracker.ietf.org/doc/html/rfc9959" target="_blank" rel="noopener"&gt;Careful Resume (RFC 9959)&lt;/a&gt;: &lt;a href="https://github.com/quic-go/quic-go/issues/4159" target="_blank" rel="noopener"&gt;#4159&lt;/a&gt;&lt;/li&gt;
 &lt;li&gt;Pluggable Congestion Control: &lt;a href="https://github.com/quic-go/quic-go/issues/776" target="_blank" rel="noopener"&gt;#776&lt;/a&gt;&lt;/li&gt;
@@ -942,8 +942,8 @@ data-copied-label="Copied!"
 &lt;/div&gt;
 &lt;/div&gt;
 &lt;p&gt;Note that this code path is currently not optimized. It works for datagrams that are sent occasionally, but it doesn&amp;rsquo;t achieve the same throughput as writing data on a stream.&lt;/p&gt;
-&lt;h2 data-hextra-search-id="-future-work"&gt;📝 Future Work&lt;span class="hx:absolute hx:-mt-20" id="-future-work"&gt;&lt;/span&gt;
-&lt;a href="#-future-work" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;ul&gt;
+&lt;h2 data-hextra-search-id="future-work"&gt;Future Work&lt;span class="hx:absolute hx:-mt-20" id="future-work"&gt;&lt;/span&gt;
+&lt;a href="#future-work" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;ul&gt;
 &lt;li&gt;general performance improvements in the DATAGRAM send and receive path&lt;/li&gt;
 &lt;li&gt;introduce an API to query the current DATAGRAM size limit: &lt;a href="https://github.com/quic-go/quic-go/issues/4259" target="_blank" rel="noopener"&gt;#4259&lt;/a&gt;&lt;/li&gt;
 &lt;li&gt;notify the application when a DATAGRAM frame is acked / lost: &lt;a href="https://github.com/quic-go/quic-go/issues/4273" target="_blank" rel="noopener"&gt;#4273&lt;/a&gt;&lt;/li&gt;
@@ -953,8 +953,8 @@ data-copied-label="Copied!"
 &lt;p&gt;Generic Segmentation Offload (GSO) allows applications to pass a large (up to 64 kB) buffer to the kernel, and have the kernel chop this buffer up into smaller pieces. This comes with a few requirements: all packets are sent to the same receiver address, and all packets except the last one need to have exactly the same size. quic-go handles all this complexity, and is able to optimize the creation of new packets by creating them in GSO-sized batches.&lt;/p&gt;
 &lt;p&gt;GSO is currently only available on Linux, for kernel versions 5.0 and newer. On certain systems, GSO might still fail, which is why quic-go comes with GSO detection logic, and falls back to the non-GSO send path if GSO doesn&amp;rsquo;t properly work.&lt;/p&gt;
 &lt;p&gt;There is no config flag to disable GSO support, and it is not expected that users would ever want to disable GSO support. If you run into any GSO-related problem, please open an issue. It is however possible to globally disable GSO by setting the &lt;code&gt;QUIC_GO_DISABLE_GSO&lt;/code&gt; environment variable to &lt;code&gt;true&lt;/code&gt;.&lt;/p&gt;
-&lt;h3 data-hextra-search-id="-future-work"&gt;📝 Future Work&lt;span class="hx:absolute hx:-mt-20" id="-future-work"&gt;&lt;/span&gt;
-&lt;a href="#-future-work" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h3&gt;&lt;ul&gt;
+&lt;h3 data-hextra-search-id="future-work"&gt;Future Work&lt;span class="hx:absolute hx:-mt-20" id="future-work"&gt;&lt;/span&gt;
+&lt;a href="#future-work" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h3&gt;&lt;ul&gt;
 &lt;li&gt;GSO on Windows: &lt;a href="https://github.com/quic-go/quic-go/issues/4325" target="_blank" rel="noopener"&gt;#4325&lt;/a&gt;&lt;/li&gt;
 &lt;li&gt;amortize header protection cost by batching: &lt;a href="https://github.com/quic-go/quic-go/issues/4371" target="_blank" rel="noopener"&gt;#4371&lt;/a&gt;&lt;/li&gt;
 &lt;/ul&gt;
@@ -1011,8 +1011,8 @@ data-copied-label="Copied!"
 &lt;/button&gt;
 &lt;/div&gt;
 &lt;/div&gt;
-&lt;h3 data-hextra-search-id="-open-questions"&gt;📝 Open Questions&lt;span class="hx:absolute hx:-mt-20" id="-open-questions"&gt;&lt;/span&gt;
-&lt;a href="#-open-questions" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h3&gt;&lt;ul&gt;
+&lt;h3 data-hextra-search-id="open-questions"&gt;Open Questions&lt;span class="hx:absolute hx:-mt-20" id="open-questions"&gt;&lt;/span&gt;
+&lt;a href="#open-questions" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h3&gt;&lt;ul&gt;
 &lt;li&gt;Setting UDP buffer sizes when using Docker: &lt;a href="https://github.com/quic-go/quic-go/issues/3801" target="_blank" rel="noopener"&gt;#3801&lt;/a&gt;&lt;/li&gt;
 &lt;/ul&gt;
 &lt;h2 data-hextra-search-id="path-mtu-discovery-dplpmtud"&gt;Path MTU Discovery (DPLPMTUD)&lt;span class="hx:absolute hx:-mt-20" id="path-mtu-discovery-dplpmtud"&gt;&lt;/span&gt;
@@ -1035,8 +1035,8 @@ data-copied-label="Copied!"
 &lt;/div&gt;
 &lt;/div&gt;
 &lt;p&gt;DPLPMTUD works by occasionally sending larger &amp;ldquo;probe packets&amp;rdquo;. If these packets are received and acknowledged, this confirms that the network path is capable of handling higher MTUs, and allows quic-go to increase the size of packets sent out. In terms of bandwidth consumption, DPLPMTUD is exceedingly cheap: over the lifetime of a connection, fewer than 10 probe packets are sent.&lt;/p&gt;
-&lt;h3 data-hextra-search-id="-future-work-1"&gt;📝 Future Work&lt;span class="hx:absolute hx:-mt-20" id="-future-work-1"&gt;&lt;/span&gt;
-&lt;a href="#-future-work-1" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h3&gt;&lt;ul&gt;
+&lt;h3 data-hextra-search-id="future-work-1"&gt;Future Work&lt;span class="hx:absolute hx:-mt-20" id="future-work-1"&gt;&lt;/span&gt;
+&lt;a href="#future-work-1" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h3&gt;&lt;ul&gt;
 &lt;li&gt;Handle decreasing MTUs: &lt;a href="https://github.com/quic-go/quic-go/issues/3955" target="_blank" rel="noopener"&gt;#3955&lt;/a&gt;&lt;/li&gt;
 &lt;/ul&gt;</description></item><item><title>Connection Migration</title><link>https://quic-go.net/docs/quic/connection-migration/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://quic-go.net/docs/quic/connection-migration/</guid><description>
 &lt;p&gt;Whereas TCP identifies connections by their 4-tuple (i.e. the combination of the client&amp;rsquo;s and server&amp;rsquo;s IP address and port), QUIC uses connection IDs to demultiplex connections. This allows QUIC connections to migrate between paths.&lt;/p&gt;
@@ -1134,8 +1134,8 @@ data-copied-label="Copied!"
 &lt;a href="#nat-rebindings" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;A QUIC client might be located behind a NAT, which is a device that rewrites the client&amp;rsquo;s IP address and port to a public IP address and port. This is often the case for devices in home or corporate networks. Sometimes, usually after periods of inactivity, the NAT might have garbage collected the old mapping and created a new mapping for the same client. This is called a NAT rebinding.&lt;/p&gt;
 &lt;p&gt;In TCP, this is an irrecoverable event since the 4-tuple has changed. However, QUIC can recover from this by migrating the connection to the new 4-tuple.&lt;/p&gt;
 &lt;p&gt;Neither the client nor the server can predict when a NAT rebinding will happen. When the server receives a packet for an existing connection from a new IP address and port, it probes the path to ensure that the client is still reachable. quic-go handles this automatically, so no action is needed from the application.&lt;/p&gt;
-&lt;h2 data-hextra-search-id="-future-work"&gt;📝 Future Work&lt;span class="hx:absolute hx:-mt-20" id="-future-work"&gt;&lt;/span&gt;
-&lt;a href="#-future-work" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;ul&gt;
+&lt;h2 data-hextra-search-id="future-work"&gt;Future Work&lt;span class="hx:absolute hx:-mt-20" id="future-work"&gt;&lt;/span&gt;
+&lt;a href="#future-work" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;ul&gt;
 &lt;li&gt;Support for Preferred Address: &lt;a href="https://github.com/quic-go/quic-go/issues/4965" target="_blank" rel="noopener"&gt;#4965&lt;/a&gt;&lt;/li&gt;
 &lt;/ul&gt;</description></item><item><title>Multipath</title><link>https://quic-go.net/docs/quic/multipath/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://quic-go.net/docs/quic/multipath/</guid><description>
 &lt;p&gt;&lt;a href="https://datatracker.ietf.org/doc/html/rfc10069" target="_blank" rel="noopener"&gt;Multipath QUIC&lt;/a&gt; is a QUIC extension defined in RFC 10069. It allows the simultaneous use of multiple paths for transferring application data.&lt;/p&gt;

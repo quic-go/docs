@@ -239,7 +239,7 @@ data-copied-label="Copied!"
 &lt;div class="hx:overflow-x-auto hx:mt-6 hx:flex hx:rounded-lg hx:border hx:py-2 hx:ltr:pr-4 hx:rtl:pl-4 hx:contrast-more:border-current hx:contrast-more:dark:border-current hx:border-amber-200 hx:bg-amber-100 hx:text-amber-900 hx:dark:border-amber-200/30 hx:dark:bg-amber-900/30 hx:dark:text-amber-200"&gt;
 &lt;div class="hx:ltr:pl-3 hx:ltr:pr-2 hx:rtl:pr-3 hx:rtl:pl-2"&gt;&lt;svg height=1.2em class="hx:inline-block hx:align-middle" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"&gt;&lt;path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/&gt;&lt;/svg&gt;&lt;/div&gt;
 &lt;div class="hx:w-full hx:min-w-0 hx:leading-7"&gt;
-&lt;div class="hx:mt-6 hx:leading-7 hx:first:mt-0"&gt;Support for the &amp;ldquo;Early-Data&amp;rdquo; header field, as well as the &amp;ldquo;Too Early&amp;rdquo; status code (425) defined in &lt;a href="https://datatracker.ietf.org/doc/html/rfc8470#section-5.2" target="_blank" rel="noopener"&gt;RFC 8470&lt;/a&gt;, is not yet implemented. See &lt;a href="#future-work"&gt;📝 Future Work&lt;/a&gt;.&lt;/div&gt;
+&lt;div class="hx:mt-6 hx:leading-7 hx:first:mt-0"&gt;Support for the &amp;ldquo;Early-Data&amp;rdquo; header field, as well as the &amp;ldquo;Too Early&amp;rdquo; status code (425) defined in &lt;a href="https://datatracker.ietf.org/doc/html/rfc8470#section-5.2" target="_blank" rel="noopener"&gt;RFC 8470&lt;/a&gt;, is not yet implemented. See &lt;a href="#future-work"&gt;Future Work&lt;/a&gt;.&lt;/div&gt;
 &lt;/div&gt;
 &lt;/div&gt;
 &lt;p&gt;It is the application&amp;rsquo;s responsibility to make sure that it is actually safe to send a request in 0-RTT, as outlined in &lt;a href="https://quic-go.net/docs/quic/client/#0rtt-security"&gt;Security Properties of 0-RTT&lt;/a&gt;. Requests sent in 0-RTT can be replayed on a new connection by an on-path attacker, so 0-RTT should only be used for idempotent requests. &lt;a href="https://datatracker.ietf.org/doc/html/rfc8470" target="_blank" rel="noopener"&gt;RFC 8470&lt;/a&gt; defines some guidance on how to use 0-RTT in HTTP.&lt;/p&gt;
@@ -268,7 +268,7 @@ data-copied-label="Copied!"
 &lt;li&gt;TLS session resumption must be enabled by configuring a &lt;code&gt;tls.ClientSessionCache&lt;/code&gt; on the &lt;code&gt;tls.Config&lt;/code&gt;.&lt;/li&gt;
 &lt;li&gt;The request method needs to be set to &lt;code&gt;http3.MethodGet0RTT&lt;/code&gt;.&lt;/li&gt;
 &lt;/ol&gt;
-&lt;h2 data-hextra-search-id="future-work"&gt;📝 Future Work&lt;span class="hx:absolute hx:-mt-20" id="future-work"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="future-work"&gt;Future Work&lt;span class="hx:absolute hx:-mt-20" id="future-work"&gt;&lt;/span&gt;
 &lt;a href="#future-work" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;ul&gt;
 &lt;li&gt;Support for zstd Content Encoding: &lt;a href="https://github.com/quic-go/quic-go/issues/4100" target="_blank" rel="noopener"&gt;#4100&lt;/a&gt;&lt;/li&gt;
 &lt;li&gt;Happy Eyeballs Support: &lt;a href="https://github.com/quic-go/quic-go/issues/3755" target="_blank" rel="noopener"&gt;#3755&lt;/a&gt;&lt;/li&gt;
@@ -279,8 +279,8 @@ data-copied-label="Copied!"
 &lt;h2 data-hextra-search-id="implementation-status"&gt;Implementation Status&lt;span class="hx:absolute hx:-mt-20" id="implementation-status"&gt;&lt;/span&gt;
 &lt;a href="#implementation-status" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;While the current implementation is a fully interoperable implementation of the QPACK protocol, it only uses the static compression table. The dynamic table would allow for more effective compression of frequently transmitted header fields. This can be particularly beneficial in scenarios where headers have considerable redundancy or in high-throughput environments.&lt;/p&gt;
 &lt;p&gt;If you think that your application would benefit from higher compression efficiency, or if you&amp;rsquo;re interested in contributing improvements here, please let us know in &lt;a href="https://github.com/quic-go/quic-go/issues/2424" target="_blank" rel="noopener"&gt;#2424&lt;/a&gt;.&lt;/p&gt;
-&lt;h2 data-hextra-search-id="-future-work"&gt;📝 Future Work&lt;span class="hx:absolute hx:-mt-20" id="-future-work"&gt;&lt;/span&gt;
-&lt;a href="#-future-work" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;ul&gt;
+&lt;h2 data-hextra-search-id="future-work"&gt;Future Work&lt;span class="hx:absolute hx:-mt-20" id="future-work"&gt;&lt;/span&gt;
+&lt;a href="#future-work" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;ul&gt;
 &lt;li&gt;Add support for the QPACK dynamic table: &lt;a href="https://github.com/quic-go/quic-go/issues/2424" target="_blank" rel="noopener"&gt;#2424&lt;/a&gt; and &lt;a href="https://github.com/quic-go/qpack/issues/33" target="_blank" rel="noopener"&gt;qpack#33&lt;/a&gt;&lt;/li&gt;
 &lt;/ul&gt;</description></item><item><title>HTTP Datagrams</title><link>https://quic-go.net/docs/http3/datagrams/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://quic-go.net/docs/http3/datagrams/</guid><description>
 &lt;p&gt;&lt;a href="https://datatracker.ietf.org/doc/rfc9297/" target="_blank" rel="noopener"&gt;RFC 9297&lt;/a&gt; defines how QUIC datagrams (as defined in &lt;a href="https://datatracker.ietf.org/doc/rfc9221/" target="_blank" rel="noopener"&gt;RFC 9221&lt;/a&gt;) can be used in HTTP.&lt;/p&gt;
