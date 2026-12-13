@@ -1,0 +1,8 @@
+{{- /*
+Renders callouts with the markup of GitHub-style alerts, so that custom.css can style them.
+Hextra's own callout markup consists only of Tailwind utility classes.
+*/ -}}
+{{- $types := dict "default" "tip" "info" "note" "warning" "warning" "error" "caution" "important" "important" -}}
+{{- $type := index $types (.Get "type" | default "default") | default "tip" -}}
+{{- $content := .InnerDeindent | .Page.RenderString (dict "display" "block") -}}
+{{- partial "components/github-style-alert.html" (dict "content" $content "alertType" $type) -}}
