@@ -40,8 +40,17 @@ params:
     default: system
     displayToggle: true
   navbar:
-    displayTitle: true
-    displayLogo: false
+    # The logo contains the name, so the title would repeat it.
+    # Hextra uses the title as the logo's alt text instead.
+    displayTitle: false
+    displayLogo: true
+    logo:
+      # Source: https://github.com/quic-go/quic-go, assets/logo.svg (unmodified).
+      # Dark: the wordmark and speed lines changed from #202b4f to #f3f4f6, the navbar title color.
+      path: images/logo.svg
+      dark: images/logo-dark.svg
+      width: 137
+      height: 32
   footer:
     displayCopyright: true
     displayPoweredBy: false
