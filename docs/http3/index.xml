@@ -86,10 +86,12 @@ data-copied-label="Copied!"
 &lt;/button&gt;
 &lt;/div&gt;
 &lt;/div&gt;
-&lt;div class="hx:overflow-x-auto hx:mt-6 hx:flex hx:rounded-lg hx:border hx:py-2 hx:ltr:pr-4 hx:rtl:pl-4 hx:contrast-more:border-current hx:contrast-more:dark:border-current hx:border-amber-200 hx:bg-amber-100 hx:text-amber-900 hx:dark:border-amber-200/30 hx:dark:bg-amber-900/30 hx:dark:text-amber-200"&gt;
-&lt;div class="hx:ltr:pl-3 hx:ltr:pr-2 hx:rtl:pr-3 hx:rtl:pl-2"&gt;&lt;svg height=1.2em class="hx:inline-block hx:align-middle" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"&gt;&lt;path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/&gt;&lt;/svg&gt;&lt;/div&gt;
-&lt;div class="hx:w-full hx:min-w-0 hx:leading-7"&gt;
-&lt;div class="hx:mt-6 hx:leading-7 hx:first:mt-0"&gt;It is the caller&amp;rsquo;s responsibility to close QUIC connections passed to &lt;code&gt;ServeQUICConn&lt;/code&gt;. Specifically, closing the server does not close the connection, and &lt;code&gt;Close&lt;/code&gt; will block until all active requests have been served.&lt;/div&gt;
+&lt;div
+data-alert="warning" class="hextra-alert"
+&gt;
+&lt;p class="hextra-alert-title"&gt;&lt;svg height=16px class="hextra-alert-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"&gt;&lt;path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/&gt;&lt;/svg&gt;&lt;span class="hextra-alert-title-text"&gt;Warning&lt;/span&gt;
+&lt;/p&gt;
+&lt;div class="hextra-alert-content"&gt;&lt;p&gt;It is the caller&amp;rsquo;s responsibility to close QUIC connections passed to &lt;code&gt;ServeQUICConn&lt;/code&gt;. Specifically, closing the server does not close the connection, and &lt;code&gt;Close&lt;/code&gt; will block until all active requests have been served.&lt;/p&gt;
 &lt;/div&gt;
 &lt;/div&gt;
 &lt;h2 data-hextra-search-id="advertising-http3-via-alt-svc"&gt;Advertising HTTP/3 via Alt-Svc&lt;span class="hx:absolute hx:-mt-20" id="advertising-http3-via-alt-svc"&gt;&lt;/span&gt;
@@ -157,10 +159,12 @@ data-copied-label="Copied!"
 &lt;/button&gt;
 &lt;/div&gt;
 &lt;/div&gt;
-&lt;div class="hx:overflow-x-auto hx:mt-6 hx:flex hx:rounded-lg hx:border hx:py-2 hx:ltr:pr-4 hx:rtl:pl-4 hx:contrast-more:border-current hx:contrast-more:dark:border-current hx:border-blue-200 hx:bg-blue-100 hx:text-blue-900 hx:dark:border-blue-200/30 hx:dark:bg-blue-900/30 hx:dark:text-blue-200"&gt;
-&lt;div class="hx:ltr:pl-3 hx:ltr:pr-2 hx:rtl:pr-3 hx:rtl:pl-2"&gt;&lt;svg height=1.2em class="hx:inline-block hx:align-middle" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"&gt;&lt;path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/&gt;&lt;/svg&gt;&lt;/div&gt;
-&lt;div class="hx:w-full hx:min-w-0 hx:leading-7"&gt;
-&lt;div class="hx:mt-6 hx:leading-7 hx:first:mt-0"&gt;As soon as the QUIC handshake completes, it is certain that any HTTP requests sent on the connection were not replayed, even if they were sent in 0-RTT data.&lt;/div&gt;
+&lt;div
+data-alert="note" class="hextra-alert"
+&gt;
+&lt;p class="hextra-alert-title"&gt;&lt;svg height=16px class="hextra-alert-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"&gt;&lt;path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/&gt;&lt;/svg&gt;&lt;span class="hextra-alert-title-text"&gt;Note&lt;/span&gt;
+&lt;/p&gt;
+&lt;div class="hextra-alert-content"&gt;&lt;p&gt;As soon as the QUIC handshake completes, it is certain that any HTTP requests sent on the connection were not replayed, even if they were sent in 0-RTT data.&lt;/p&gt;
 &lt;/div&gt;
 &lt;/div&gt;
 &lt;h2 data-hextra-search-id="graceful-shutdown"&gt;Graceful Shutdown&lt;span class="hx:absolute hx:-mt-20" id="graceful-shutdown"&gt;&lt;/span&gt;
@@ -236,10 +240,12 @@ data-copied-label="Copied!"
 &lt;p&gt;To achieve this using this package, first initialize a single &lt;code&gt;quic.Transport&lt;/code&gt;, and pass a &lt;code&gt;*quic.EarlyListener&lt;/code&gt; obtained from that transport to &lt;code&gt;http3.Server.ServeListener&lt;/code&gt;, and use the &lt;code&gt;DialEarly&lt;/code&gt; function of the transport as the &lt;code&gt;Dial&lt;/code&gt; function for the &lt;code&gt;http3.Transport&lt;/code&gt;.&lt;/p&gt;
 &lt;h2 data-hextra-search-id="using-0-rtt"&gt;Using 0-RTT&lt;span class="hx:absolute hx:-mt-20" id="using-0-rtt"&gt;&lt;/span&gt;
 &lt;a href="#using-0-rtt" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;The use of 0-RTT was not anticipated by Go&amp;rsquo;s standard library, and Go doesn&amp;rsquo;t have 0-RTT support in either its &lt;code&gt;crypto/tls&lt;/code&gt; or its &lt;code&gt;net/http&lt;/code&gt; implementation (not even for TLS 1.3 on top of TCP). The &lt;code&gt;http3&lt;/code&gt; package therefore defines two new request methods: &lt;code&gt;http3.MethodGet0RTT&lt;/code&gt; for GET requests and &lt;code&gt;http3.MethodHead0RTT&lt;/code&gt; for HEAD requests.&lt;/p&gt;
-&lt;div class="hx:overflow-x-auto hx:mt-6 hx:flex hx:rounded-lg hx:border hx:py-2 hx:ltr:pr-4 hx:rtl:pl-4 hx:contrast-more:border-current hx:contrast-more:dark:border-current hx:border-amber-200 hx:bg-amber-100 hx:text-amber-900 hx:dark:border-amber-200/30 hx:dark:bg-amber-900/30 hx:dark:text-amber-200"&gt;
-&lt;div class="hx:ltr:pl-3 hx:ltr:pr-2 hx:rtl:pr-3 hx:rtl:pl-2"&gt;&lt;svg height=1.2em class="hx:inline-block hx:align-middle" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"&gt;&lt;path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/&gt;&lt;/svg&gt;&lt;/div&gt;
-&lt;div class="hx:w-full hx:min-w-0 hx:leading-7"&gt;
-&lt;div class="hx:mt-6 hx:leading-7 hx:first:mt-0"&gt;Support for the &amp;ldquo;Early-Data&amp;rdquo; header field, as well as the &amp;ldquo;Too Early&amp;rdquo; status code (425) defined in &lt;a href="https://datatracker.ietf.org/doc/html/rfc8470#section-5.2" target="_blank" rel="noopener"&gt;RFC 8470&lt;/a&gt;, is not yet implemented. See &lt;a href="#future-work"&gt;Future Work&lt;/a&gt;.&lt;/div&gt;
+&lt;div
+data-alert="warning" class="hextra-alert"
+&gt;
+&lt;p class="hextra-alert-title"&gt;&lt;svg height=16px class="hextra-alert-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"&gt;&lt;path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/&gt;&lt;/svg&gt;&lt;span class="hextra-alert-title-text"&gt;Warning&lt;/span&gt;
+&lt;/p&gt;
+&lt;div class="hextra-alert-content"&gt;&lt;p&gt;Support for the &amp;ldquo;Early-Data&amp;rdquo; header field, as well as the &amp;ldquo;Too Early&amp;rdquo; status code (425) defined in &lt;a href="https://datatracker.ietf.org/doc/html/rfc8470#section-5.2" target="_blank" rel="noopener"&gt;RFC 8470&lt;/a&gt;, is not yet implemented. See &lt;a href="#future-work"&gt;Future Work&lt;/a&gt;.&lt;/p&gt;
 &lt;/div&gt;
 &lt;/div&gt;
 &lt;p&gt;It is the application&amp;rsquo;s responsibility to make sure that it is actually safe to send a request in 0-RTT, as outlined in &lt;a href="https://quic-go.net/docs/quic/client/#0rtt-security"&gt;Security Properties of 0-RTT&lt;/a&gt;. Requests sent in 0-RTT can be replayed on a new connection by an on-path attacker, so 0-RTT should only be used for idempotent requests. &lt;a href="https://datatracker.ietf.org/doc/html/rfc8470" target="_blank" rel="noopener"&gt;RFC 8470&lt;/a&gt; defines some guidance on how to use 0-RTT in HTTP.&lt;/p&gt;

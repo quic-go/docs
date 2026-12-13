@@ -55,11 +55,13 @@ data-copied-label="Copied!"
 &lt;/div&gt;
 &lt;p&gt;&lt;code&gt;masque.ParseProxyRequest&lt;/code&gt; parses the Extended CONNECT request, and extracts the target host and port from the URI template. If parsing of the request fails, it returns a &lt;code&gt;masque.ProxyRequestParseError&lt;/code&gt;. This struct contains a field &lt;code&gt;HTTPStatus&lt;/code&gt;, allowing the application to reject invalid requests with the correct HTTP status code.&lt;/p&gt;
 &lt;p&gt;The &lt;code&gt;masque.ProxyRequest.Target&lt;/code&gt; contains the requested target encoded as &lt;code&gt;{target_host}:{target_port}&lt;/code&gt;. Applications can implement custom logic to decide which proxying requests are permissible.&lt;/p&gt;
-&lt;div class="hx:overflow-x-auto hx:mt-6 hx:flex hx:rounded-lg hx:border hx:py-2 hx:ltr:pr-4 hx:rtl:pl-4 hx:contrast-more:border-current hx:contrast-more:dark:border-current hx:border-amber-200 hx:bg-amber-100 hx:text-amber-900 hx:dark:border-amber-200/30 hx:dark:bg-amber-900/30 hx:dark:text-amber-200"&gt;
-&lt;div class="hx:ltr:pl-3 hx:ltr:pr-2 hx:rtl:pr-3 hx:rtl:pl-2"&gt;&lt;svg height=1.2em class="hx:inline-block hx:align-middle" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"&gt;&lt;path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/&gt;&lt;/svg&gt;&lt;/div&gt;
-&lt;div class="hx:w-full hx:min-w-0 hx:leading-7"&gt;
-&lt;div class="hx:mt-6 hx:leading-7 hx:first:mt-0"&gt;Applications may add custom header fields to the response header, but must not call &lt;code&gt;WriteHeader&lt;/code&gt; on the &lt;code&gt;http.ResponseWriter&lt;/code&gt;.
-The header is sent when &lt;code&gt;Proxy.Proxy&lt;/code&gt; is called.&lt;/div&gt;
+&lt;div
+data-alert="warning" class="hextra-alert"
+&gt;
+&lt;p class="hextra-alert-title"&gt;&lt;svg height=16px class="hextra-alert-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"&gt;&lt;path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/&gt;&lt;/svg&gt;&lt;span class="hextra-alert-title-text"&gt;Warning&lt;/span&gt;
+&lt;/p&gt;
+&lt;div class="hextra-alert-content"&gt;&lt;p&gt;Applications may add custom header fields to the response header, but must not call &lt;code&gt;WriteHeader&lt;/code&gt; on the &lt;code&gt;http.ResponseWriter&lt;/code&gt;.
+The header is sent when &lt;code&gt;Proxy.Proxy&lt;/code&gt; is called.&lt;/p&gt;
 &lt;/div&gt;
 &lt;/div&gt;
 &lt;p&gt;For more details on how to set up and configure an HTTP/3 server, see &lt;a href="https://quic-go.net/docs/http3/server/"&gt;Serving HTTP/3&lt;/a&gt;.&lt;/p&gt;
@@ -94,11 +96,13 @@ data-copied-label="Copied!"
 &lt;/div&gt;
 &lt;/div&gt;
 &lt;p&gt;The &lt;code&gt;net.UDPConn&lt;/code&gt; passed to &lt;code&gt;ProxyConnectedSocket&lt;/code&gt; is closed by the proxy after proxying is done.&lt;/p&gt;
-&lt;div class="hx:overflow-x-auto hx:mt-6 hx:flex hx:rounded-lg hx:border hx:py-2 hx:ltr:pr-4 hx:rtl:pl-4 hx:contrast-more:border-current hx:contrast-more:dark:border-current hx:border-amber-200 hx:bg-amber-100 hx:text-amber-900 hx:dark:border-amber-200/30 hx:dark:bg-amber-900/30 hx:dark:text-amber-200"&gt;
-&lt;div class="hx:ltr:pl-3 hx:ltr:pr-2 hx:rtl:pr-3 hx:rtl:pl-2"&gt;&lt;svg height=1.2em class="hx:inline-block hx:align-middle" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"&gt;&lt;path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/&gt;&lt;/svg&gt;&lt;/div&gt;
-&lt;div class="hx:w-full hx:min-w-0 hx:leading-7"&gt;
-&lt;div class="hx:mt-6 hx:leading-7 hx:first:mt-0"&gt;Note that it is currently not possible to use unconnected UDP sockets (issue &lt;a href="https://github.com/quic-go/masque-go/issues/3" target="_blank" rel="noopener"&gt;#3&lt;/a&gt;).
-It is invalid to pass an unconnected socket to &lt;code&gt;ProxyConnectedSocket&lt;/code&gt;.&lt;/div&gt;
+&lt;div
+data-alert="warning" class="hextra-alert"
+&gt;
+&lt;p class="hextra-alert-title"&gt;&lt;svg height=16px class="hextra-alert-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"&gt;&lt;path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/&gt;&lt;/svg&gt;&lt;span class="hextra-alert-title-text"&gt;Warning&lt;/span&gt;
+&lt;/p&gt;
+&lt;div class="hextra-alert-content"&gt;&lt;p&gt;Note that it is currently not possible to use unconnected UDP sockets (issue &lt;a href="https://github.com/quic-go/masque-go/issues/3" target="_blank" rel="noopener"&gt;#3&lt;/a&gt;).
+It is invalid to pass an unconnected socket to &lt;code&gt;ProxyConnectedSocket&lt;/code&gt;.&lt;/p&gt;
 &lt;/div&gt;
 &lt;/div&gt;
 &lt;h2 data-hextra-search-id="future-work"&gt;Future Work&lt;span class="hx:absolute hx:-mt-20" id="future-work"&gt;&lt;/span&gt;
