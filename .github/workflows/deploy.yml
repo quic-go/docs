@@ -22,13 +22,6 @@ jobs:
           extended: true
       - name: Build
         run: hugo --minify -d build
-      - name: Push build results to separate branch # purely for debuggability
-        if: ${{ github.event_name == 'push' }}
-        uses: peaceiris/actions-gh-pages@84c30a85c19949d7eee79c4ff27748b70285e453 # v4.1.0
-        with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: ./build
-          publish_branch: build
       - name: Copy linkchecker skipfile
         run: cp .github/workflows/linkcheck-skipfile.txt .lycheeignore
       - name: Link Checker
@@ -37,6 +30,13 @@ jobs:
         with:
           args: --root-dir ${{ github.workspace }}/build ./build
           fail: true
+      - name: Push build results to separate branch # purely for debuggability
+        if: ${{ github.event_name == 'push' }}
+        uses: peaceiris/actions-gh-pages@84c30a85c19949d7eee79c4ff27748b70285e453 # v4.1.0
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./build
+          publish_branch: build
       - uses: burnett01/rsync-deployments@b8733f9f81fe2d9c29b756e57cd373429be7bae2 # v9
         if: ${{ github.event_name == 'push' }}
         with:
