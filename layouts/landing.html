@@ -1,0 +1,188 @@
+{{ define "main" }}
+  {{- /* Hextra's scripts expect the (mobile) sidebar to exist, even though the landing page never opens it. */ -}}
+  {{ partial "sidebar.html" (dict "context" . "disableSidebar" true) }}
+
+  {{- /* The landing page starts with the hero: custom.css hides Hextra's navbar (and with it the search box; ⌘K still opens search). */}}
+  <main id="content" class="qg-landing">
+    {{ with .Params.hero }}
+      <section class="qg-hero">
+        <div class="qg-wrap qg-hero-grid">
+          <div class="qg-hero-text">
+            {{- /* No visible headline: the lead sentence opens the page. */}}
+            <h1 class="qg-sr-only">quic-go</h1>
+            <p class="qg-lead">{{ .subtitle | safeHTML }}</p>
+            <div class="qg-actions">
+              <a class="qg-btn qg-btn-primary" href="{{ "docs/" | relURL }}">
+                {{- partial "utils/icon.html" (dict "name" "book-open" "attributes" "height=18") -}}
+                Read the docs
+              </a>
+              <a class="qg-btn qg-btn-secondary" href="https://github.com/quic-go/quic-go">
+                {{- partial "utils/icon.html" (dict "name" "github" "attributes" "height=18 aria-hidden=true") -}}
+                GitHub
+              </a>
+            </div>
+          </div>
+
+          <div class="qg-hero-visual">
+            <img class="qg-gopher" src="{{ "android-chrome-512x512.png" | relURL }}" alt="" width="512" height="512" aria-hidden="true" />
+            <div class="qg-code">
+              <div class="qg-tabs" role="tablist" aria-label="Code examples">
+                {{- range $i, $e := $.Params.examples }}
+                  <button type="button" role="tab" id="qg-tab-{{ $i }}" aria-controls="qg-panel-{{ $i }}" aria-selected="{{ cond (eq $i 0) "true" "false" }}" tabindex="{{ cond (eq $i 0) "0" "-1" }}">{{ $e.name }}</button>
+                {{- end }}
+              </div>
+              {{- /* The panels share one grid cell, so the window is as tall as the longest example whichever tab is selected. */}}
+              <div class="qg-panels">
+                {{- range $i, $e := $.Params.examples }}
+                  <div class="qg-panel{{ if ne $i 0 }} qg-panel-hidden{{ end }}" role="tabpanel" id="qg-panel-{{ $i }}" aria-labelledby="qg-tab-{{ $i }}">
+                    {{ transform.Highlight $e.code "go" "" }}
+                    <a class="qg-panel-link" href="{{ $e.link | relURL }}">More in the docs →</a>
+                  </div>
+                {{- end }}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    {{ end }}
+
+    {{ with .Params.users }}
+      <section class="qg-users" aria-labelledby="qg-users-title">
+        <div class="qg-wrap">
+          <h2 id="qg-users-title">Used by</h2>
+          <ul class="qg-logos">
+            {{- range . }}
+              <li>
+                <a href="{{ .url }}" title="{{ .name }}">
+                  {{- $style := printf "--qg-logo-h: %dpx" .height -}}
+                  {{- /* A logo without a wordmark gets the name as text next to it. */}}
+                  <img class="qg-logo-light" src="{{ printf "images/users/%s" .logo | relURL }}" alt="{{ cond (.label | default false) "" .name }}" style="{{ $style | safeCSS }}" />
+                  {{- with .dark }}
+                    <img class="qg-logo-dark" src="{{ printf "images/users/%s" . | relURL }}" alt="" aria-hidden="true" style="{{ $style | safeCSS }}" />
+                  {{- end -}}
+                  {{- if .label }}
+                    <span class="qg-logo-label">{{ .name }}</span>
+                  {{- end -}}
+                </a>
+              </li>
+            {{- end }}
+          </ul>
+        </div>
+      </section>
+    {{ end }}
+
+    {{ with .Params.protocols }}
+      <section class="qg-section">
+        <div class="qg-wrap qg-protocols">
+          <header>
+            <h2>Protocols</h2>
+            <p>QUIC is a transport protocol over UDP that takes the place of TLS over TCP.
+              HTTP/3 is HTTP over QUIC, and the other protocols listed here run over HTTP/3.</p>
+            <p>quic-go is tested against other QUIC implementations in the <a href="https://interop.seemann.io">QUIC Interop Runner</a>
+              and continuously fuzzed on <a href="https://github.com/google/oss-fuzz/tree/master/projects/quic-go">OSS-Fuzz</a>.
+              It works in Go's <a href="https://github.com/quic-go/quic-go/blob/master/FIPS140.md">FIPS 140-3 mode</a>.</p>
+          </header>
+          <dl>
+            {{- range . }}
+              <div>
+                <dt>
+                  {{- /* The name links to the docs (if there are any yet), the package name to its code. */}}
+                  {{- if .docs }}
+                    <a class="qg-proto-name" href="{{ .docs | relURL }}">{{ .name }}</a>
+                  {{- else }}
+                    <span class="qg-proto-name">{{ .name }}</span>
+                  {{- end }}
+                  <a class="qg-proto-pkg" href="{{ .repo }}"><code>{{ .package }}</code></a>
+                </dt>
+                <dd>
+                  {{ .summary | markdownify }}
+                  <span class="qg-specs">
+                    {{- range $i, $s := .specs }}{{ if $i }}, {{ end -}}
+                      {{- if hasPrefix $s "RFC " -}}
+                        <a href="https://www.rfc-editor.org/rfc/{{ replace (lower $s) " " "" }}.html">{{ $s }}</a>
+                      {{- else -}}
+                        <a href="https://datatracker.ietf.org/doc/{{ $s }}/">{{ $s }}</a>
+                      {{- end -}}
+                    {{- end -}}
+                  </span>
+                </dd>
+              </div>
+            {{- end }}
+          </dl>
+        </div>
+      </section>
+    {{ end }}
+
+    <section class="qg-sponsor">
+      <div class="qg-wrap qg-sponsor-inner">
+        <div>
+          <h2>Support quic-go</h2>
+          <p>quic-go has been developed since 2016. The best way to support its ongoing maintenance is sponsoring the project.</p>
+        </div>
+        <a class="qg-btn qg-btn-sponsor" href="https://github.com/sponsors/marten-seemann">
+          {{- partial "utils/icon.html" (dict "name" "heart" "attributes" "height=18") -}}
+          Sponsor on GitHub
+        </a>
+      </div>
+    </section>
+  </main>
+
+  {{- /* The landing page has its own footer; custom.css hides Hextra's footer on this page. */}}
+  <footer class="qg-footer">
+    <div class="qg-wrap qg-footer-inner">
+      <div class="qg-footer-about">
+        <a class="qg-footer-brand" href="{{ "/" | relURL }}">
+          <img src="{{ "android-chrome-192x192.png" | relURL }}" alt="" width="32" height="32" />
+          quic-go
+        </a>
+        <p>QUIC and HTTP/3 in Go, MIT licensed.</p>
+        <p>{{ T "copyright" | markdownify }}</p>
+        <div class="qg-footer-theme">{{ partial "theme-toggle.html" }}</div>
+      </div>
+      <nav class="qg-footer-links" aria-label="Footer">
+        <div>
+          <h2>Code</h2>
+          <ul>
+            <li><a href="https://github.com/quic-go/quic-go">quic-go</a></li>
+            <li><a href="https://github.com/quic-go/webtransport-go">webtransport-go</a></li>
+            <li><a href="https://github.com/quic-go/masque-go">masque-go</a></li>
+            <li><a href="https://github.com/quic-go/connect-ip-go">connect-ip-go</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Project</h2>
+          <ul>
+            <li><a href="https://github.com/quic-go/quic-go/releases">Releases</a></li>
+            <li><a href="https://github.com/quic-go/quic-go/security/policy">Security policy</a></li>
+            <li><a href="https://github.com/quic-go/docs">Edit these docs</a></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var tabs = Array.prototype.slice.call(document.querySelectorAll('.qg-tabs [role="tab"]'));
+      function select(tab) {
+        tabs.forEach(function (t) {
+          var selected = t === tab;
+          t.setAttribute('aria-selected', selected ? 'true' : 'false');
+          t.tabIndex = selected ? 0 : -1;
+          document.getElementById(t.getAttribute('aria-controls')).classList.toggle('qg-panel-hidden', !selected);
+        });
+      }
+      tabs.forEach(function (tab, i) {
+        tab.addEventListener('click', function () { select(tab); });
+        tab.addEventListener('keydown', function (e) {
+          var next = null;
+          if (e.key === 'ArrowRight') next = tabs[(i + 1) % tabs.length];
+          if (e.key === 'ArrowLeft') next = tabs[(i - 1 + tabs.length) % tabs.length];
+          if (e.key === 'Home') next = tabs[0];
+          if (e.key === 'End') next = tabs[tabs.length - 1];
+          if (next) { e.preventDefault(); select(next); next.focus(); }
+        });
+      });
+    })();
+  </script>
+{{ end }}
