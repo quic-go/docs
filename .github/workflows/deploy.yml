@@ -30,20 +30,10 @@ jobs:
         with:
           args: --root-dir ${{ github.workspace }}/build ./build
           fail: true
-      - name: Push build results to separate branch # purely for debuggability
+      - name: Push build results to separate branch # the web server pulls this branch
         if: ${{ github.event_name == 'push' }}
         uses: peaceiris/actions-gh-pages@84c30a85c19949d7eee79c4ff27748b70285e453 # v4.1.0
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_dir: ./build
           publish_branch: build
-      - uses: burnett01/rsync-deployments@b8733f9f81fe2d9c29b756e57cd373429be7bae2 # v9
-        if: ${{ github.event_name == 'push' }}
-        with:
-          switches: -avzr --delete
-          path: ./build/
-          remote_path: / # rrsync configuration points this to the correct path
-          remote_host: ${{ secrets.DEPLOY_HOST }}
-          remote_port: ${{ secrets.DEPLOY_PORT }}
-          remote_user: ${{ secrets.DEPLOY_USER }}
-          remote_key: ${{ secrets.DEPLOY_KEY }}
