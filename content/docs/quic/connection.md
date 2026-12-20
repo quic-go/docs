@@ -79,13 +79,15 @@ Closing the connection makes all calls associated with this connection (acceptin
 
 When the [idle timeout](https://datatracker.ietf.org/doc/html/rfc9000#section-10.1) expires, quic-go closes the connection without sending any packets. This is especially useful on mobile devices, where waking up the radio just to close a connection would be wasteful.
 
-`quic.Config.MaxIdleTimeout` sets how long a connection can remain idle after the handshake. It defaults to 30 seconds. The peer can set a shorter timeout.
+`quic.Config.MaxIdleTimeout` specifies how long the local endpoint is willing to keep an idle connection open after the handshake. It defaults to 30 seconds.
 
 ```go
 quic.Config{
   MaxIdleTimeout: 45 * time.Second,
 }
 ```
+
+The client and server negotiate the idle timeout during the handshake. In general, the shorter of the two timeouts applies. For example, if the client uses the configuration above and the server uses quic-go's default, the idle timeout is 30 seconds. If the server sets a timeout of one minute, the client's 45-second limit applies.
 
 ### Keeping a Connection Alive
 
