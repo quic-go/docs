@@ -79,16 +79,15 @@ Closing the connection makes all calls associated with this connection (acceptin
 
 A QUIC connection can be closed automatically (i.e. without sending any packets) if it is not used for a certain period of time, the so-called idle timeout. This is especially useful on mobile devices, where waking up the radio just to close a connection would be wasteful.
 
-During the handshake, both client and server advertise the longest time that they want to keep the connection alive when it is idle. Details are specified in [Section 10.1 of RFC 9000](https://datatracker.ietf.org/doc/html/rfc9000#section-10.1). The idle timeout that applies to the connection is the minimum of the two values advertised by the client and by the server, respectively.
+`quic.Config.MaxIdleTimeout` sets the local idle timeout that applies after the handshake. The zero value selects the default of 30 seconds.
 
-The idle timeout can be configured on a per-connection basis using the `MaxIdleTimeout` field on the `quic.Config`:
 ```go
 quic.Config{
   MaxIdleTimeout: 45 * time.Second,
 }
 ```
 
-Internally, every QUIC connection endpoint keeps track of the time when the connection was last used, and silently (without sending any packets) closes the connection if that period exceeds the negotiated idle timeout period.
+During the handshake, each endpoint can advertise a maximum idle timeout ([Section 10.1 of RFC 9000](https://datatracker.ietf.org/doc/html/rfc9000#section-10.1)). If the peer advertises zero or doesn't advertise an idle timeout, the local timeout applies (45 seconds in this example). Otherwise, quic-go uses the shorter of the two timeouts, treating peer values below 5 seconds as 5 seconds.
 
 ### Keeping a Connection Alive
 
@@ -142,7 +141,7 @@ if _, ok := errors.AsType[*quic.StatelessResetError](err); ok {
 
 * `quic.VersionNegotiationError`: Happens during the handshake, if [Version Negotiation]({{< relref "transport.md#version-negotiation" >}}) fails, i.e. when there is no overlap between the client's and the server's supported QUIC versions.
 * `quic.HandshakeTimeoutError`: Happens if the handshake doesn't complete within twice `quic.Config.HandshakeIdleTimeout`, even though packets are still being received from the peer.
-* `quic.IdleTimeoutError`: Happens if no packets are received for `quic.Config.HandshakeIdleTimeout` during the handshake (e.g. because the server is unreachable), or after completion of the handshake if the connection is [idle](#idle-timeout) for longer than the minimum of both peers' idle timeouts.
+* `quic.IdleTimeoutError`: Happens if no packets are received for `quic.Config.HandshakeIdleTimeout` during the handshake (e.g. because the server is unreachable), or if the [idle timeout](#idle-timeout) expires after the handshake.
 * `quic.StatelessResetError`: Happens when a [Stateless Reset]({{< relref "transport.md#stateless-reset" >}}) is received.
 * `quic.TransportError`: Can indicate a QUIC protocol violation, a rejected connection attempt (e.g. `CONNECTION_REFUSED`), or a TLS handshake error.
 * `quic.ApplicationError`: Happens when the remote decides to close the connection, see above.
