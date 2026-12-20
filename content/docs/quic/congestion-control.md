@@ -12,15 +12,21 @@ By default, quic-go uses a NewReno-based congestion controller following [Sectio
 
 ## Prague (experimental)
 
-[Prague](https://datatracker.ietf.org/doc/draft-briscoe-iccrg-prague-congestion-control/) is designed to keep queuing delays low on networks that support [L4S](https://datatracker.ietf.org/doc/html/rfc9330). To enable it, set the `CongestionControl` field on the sender's `quic.Config`.
+[Prague](https://datatracker.ietf.org/doc/draft-briscoe-iccrg-prague-congestion-control/) is designed to keep queuing delays low on networks that support [L4S](https://datatracker.ietf.org/doc/html/rfc9330). It requires Explicit Congestion Notification (ECN). If the underlying `net.PacketConn` doesn't support ECN, quic-go falls back to NewReno.
+
+{{< callout type="warning" >}}
+  Some routers use [Classic ECN in a shared queue](https://datatracker.ietf.org/doc/html/rfc9331#section-4.3.1), treating Prague's ECT(1) packets the same as NewReno's ECT(0) packets. Prague expects more frequent congestion marks, so it can back off too little and take an unfair share of the bandwidth.
+
+  Prague support is experimental because quic-go doesn't yet detect this situation and fall back to NewReno.
+{{< /callout >}}
+
+To enable Prague, set the `CongestionControl` field on the sender's `quic.Config`.
 
 ```go
 quic.Config{
   CongestionControl: quic.CongestionControlPrague,
 }
 ```
-
-Prague requires Explicit Congestion Notification (ECN). If the underlying `net.PacketConn` doesn't support ECN, quic-go falls back to NewReno.
 
 
 ## Future Work
