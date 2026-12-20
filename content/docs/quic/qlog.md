@@ -6,7 +6,9 @@ weight: 90
 
 quic-go logs a wide range of events defined in [draft-ietf-quic-qlog-quic-events](https://datatracker.ietf.org/doc/draft-ietf-quic-qlog-quic-events/), providing comprehensive insights into the internals of a QUIC connection. quic-go uses the streaming log format using JSON Text Sequences (JSON-SEQ), as defined in [draft-ietf-quic-qlog-main-schema](https://www.ietf.org/archive/id/draft-ietf-quic-qlog-main-schema-15.html#section-11.2).
 
-To visualize a trace, open the `.sqlog` file in [qvis-react](https://qvis-react.vercel.app/).
+Unfortunately, the original [qvis](https://github.com/quiclog/qvis) has seen little maintenance in recent years. It only supports qlog up to version 0.3, defined in a [2021 draft](https://datatracker.ietf.org/doc/html/draft-ietf-quic-qlog-main-schema-01), so it can't open the `.sqlog` files quic-go writes today.
+
+We recommend [qvis-react](https://qvis-react.vercel.app/), a [React rewrite of qvis](https://github.com/mjoras/qvis-react) that supports the current qlog format.
 
 ## Events associated with a Connection
 
