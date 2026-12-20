@@ -77,18 +77,17 @@ Closing the connection makes all calls associated with this connection (acceptin
 
 ## Idle Timeouts {#idle-timeout}
 
-A QUIC connection can be closed automatically (i.e. without sending any packets) if it is not used for a certain period of time, the so-called idle timeout. This is especially useful on mobile devices, where waking up the radio just to close a connection would be wasteful.
+When the [idle timeout](https://datatracker.ietf.org/doc/html/rfc9000#section-10.1) expires, quic-go closes the connection without sending any packets. This is especially useful on mobile devices, where waking up the radio just to close a connection would be wasteful.
 
-During the handshake, both client and server advertise the longest time that they want to keep the connection alive when it is idle. Details are specified in [Section 10.1 of RFC 9000](https://datatracker.ietf.org/doc/html/rfc9000#section-10.1). The idle timeout that applies to the connection is the minimum of the two values advertised by the client and by the server, respectively.
+`quic.Config.MaxIdleTimeout` specifies how long the local endpoint is willing to keep an idle connection open after the handshake. It defaults to 30 seconds.
 
-The idle timeout can be configured on a per-connection basis using the `MaxIdleTimeout` field on the `quic.Config`:
 ```go
 quic.Config{
   MaxIdleTimeout: 45 * time.Second,
 }
 ```
 
-Internally, every QUIC connection endpoint keeps track of the time when the connection was last used, and silently (without sending any packets) closes the connection if that period exceeds the negotiated idle timeout period.
+The client and server negotiate the idle timeout during the handshake. In general, the shorter of the two timeouts applies. For example, if the client uses the configuration above and the server uses quic-go's default, the idle timeout is 30 seconds. If the server sets a timeout of one minute, the client's 45-second limit applies.
 
 ### Keeping a Connection Alive
 
@@ -101,7 +100,7 @@ quic.Config{
 }
 ```
 
-This will cause a PING frame to be sent approximately every `KeepAlivePeriod` while the connection is idle. If the idle timeout negotiated between the two endpoints is shorter than the `KeepAlivePeriod`, PING frames may be sent more frequently.
+While the connection is idle, quic-go sends a PING frame approximately every `KeepAlivePeriod`, or more frequently if needed to prevent an idle timeout.
 
 {{< callout type="warning" >}}
   Enabling Keep-Alives doesn't mean that the connection can't experience an idle timeout. For example, the remote node could have crashed, or the path could have become unusable for a number of reasons.
@@ -142,7 +141,7 @@ if _, ok := errors.AsType[*quic.StatelessResetError](err); ok {
 
 * `quic.VersionNegotiationError`: Happens during the handshake, if [Version Negotiation]({{< relref "transport.md#version-negotiation" >}}) fails, i.e. when there is no overlap between the client's and the server's supported QUIC versions.
 * `quic.HandshakeTimeoutError`: Happens if the handshake doesn't complete within twice `quic.Config.HandshakeIdleTimeout`, even though packets are still being received from the peer.
-* `quic.IdleTimeoutError`: Happens if no packets are received for `quic.Config.HandshakeIdleTimeout` during the handshake (e.g. because the server is unreachable), or after completion of the handshake if the connection is [idle](#idle-timeout) for longer than the minimum of both peers' idle timeouts.
+* `quic.IdleTimeoutError`: Happens if no packets are received for `quic.Config.HandshakeIdleTimeout` during the handshake (e.g. because the server is unreachable), or if the [idle timeout](#idle-timeout) expires after the handshake.
 * `quic.StatelessResetError`: Happens when a [Stateless Reset]({{< relref "transport.md#stateless-reset" >}}) is received.
 * `quic.TransportError`: Can indicate a QUIC protocol violation, a rejected connection attempt (e.g. `CONNECTION_REFUSED`), or a TLS handshake error.
 * `quic.ApplicationError`: Happens when the remote decides to close the connection, see above.
