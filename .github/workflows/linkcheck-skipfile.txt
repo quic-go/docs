@@ -3,5 +3,8 @@ https://analytics.seemann.io
 https://quic-go.net
 http://localhost:5001/prometheus
 
+# qvis is down every now and then
+https://qvis.quictools.info/
+
 # Medium rejects lychee requests from CI with 403.
 https://medium.com/@CameronSparr/increase-os-udp-buffers-to-improve-performance-51d167bb1360
