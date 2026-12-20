@@ -55,7 +55,8 @@ err := path.Probe(ctx)
 // ... error handling
 ```
 
-If the error returned by `Probe` is `nil`, the path has been successfully probed and the client can switch to the new path by calling `Switch`.
+If `Probe` returns `nil`, the path is validated and the client can switch to it. Calling `Probe` again on the same path resets its validation. Until the new probe succeeds, `Switch` returns `quic.ErrPathNotValidated`.
+
 ```go
 err := path.Switch()
 // ... error handling
