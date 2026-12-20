@@ -77,17 +77,15 @@ Closing the connection makes all calls associated with this connection (acceptin
 
 ## Idle Timeouts {#idle-timeout}
 
-A QUIC connection can be closed automatically (i.e. without sending any packets) if it is not used for a certain period of time, the so-called idle timeout. This is especially useful on mobile devices, where waking up the radio just to close a connection would be wasteful.
+When the [idle timeout](https://datatracker.ietf.org/doc/html/rfc9000#section-10.1) expires, quic-go closes the connection without sending any packets. This is especially useful on mobile devices, where waking up the radio just to close a connection would be wasteful.
 
-`quic.Config.MaxIdleTimeout` sets the local idle timeout that applies after the handshake. The zero value selects the default of 30 seconds.
+`quic.Config.MaxIdleTimeout` sets how long a connection can remain idle after the handshake. It defaults to 30 seconds. The peer can set a shorter timeout.
 
 ```go
 quic.Config{
   MaxIdleTimeout: 45 * time.Second,
 }
 ```
-
-During the handshake, each endpoint can advertise a maximum idle timeout ([Section 10.1 of RFC 9000](https://datatracker.ietf.org/doc/html/rfc9000#section-10.1)). If the peer advertises zero or doesn't advertise an idle timeout, the local timeout applies (45 seconds in this example). Otherwise, quic-go uses the shorter of the two timeouts, treating peer values below 5 seconds as 5 seconds.
 
 ### Keeping a Connection Alive
 
@@ -100,7 +98,7 @@ quic.Config{
 }
 ```
 
-This will cause a PING frame to be sent approximately every `KeepAlivePeriod` while the connection is idle. If the idle timeout negotiated between the two endpoints is shorter than the `KeepAlivePeriod`, PING frames may be sent more frequently.
+While the connection is idle, quic-go sends a PING frame approximately every `KeepAlivePeriod`, or more frequently if needed to prevent an idle timeout.
 
 {{< callout type="warning" >}}
   Enabling Keep-Alives doesn't mean that the connection can't experience an idle timeout. For example, the remote node could have crashed, or the path could have become unusable for a number of reasons.
