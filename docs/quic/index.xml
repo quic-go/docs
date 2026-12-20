@@ -597,9 +597,8 @@ data-alert="warning" class="hextra-alert"
 &lt;/div&gt;
 &lt;/div&gt;
 &lt;h2 data-hextra-search-id="idle-timeout"&gt;Idle Timeouts&lt;span class="hx:absolute hx:-mt-20" id="idle-timeout"&gt;&lt;/span&gt;
-&lt;a href="#idle-timeout" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;A QUIC connection can be closed automatically (i.e. without sending any packets) if it is not used for a certain period of time, the so-called idle timeout. This is especially useful on mobile devices, where waking up the radio just to close a connection would be wasteful.&lt;/p&gt;
-&lt;p&gt;During the handshake, both client and server advertise the longest time that they want to keep the connection alive when it is idle. Details are specified in &lt;a href="https://datatracker.ietf.org/doc/html/rfc9000#section-10.1" target="_blank" rel="noopener"&gt;Section 10.1 of RFC 9000&lt;/a&gt;. The idle timeout that applies to the connection is the minimum of the two values advertised by the client and by the server, respectively.&lt;/p&gt;
-&lt;p&gt;The idle timeout can be configured on a per-connection basis using the &lt;code&gt;MaxIdleTimeout&lt;/code&gt; field on the &lt;code&gt;quic.Config&lt;/code&gt;:&lt;/p&gt;
+&lt;a href="#idle-timeout" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;When the &lt;a href="https://datatracker.ietf.org/doc/html/rfc9000#section-10.1" target="_blank" rel="noopener"&gt;idle timeout&lt;/a&gt; expires, quic-go closes the connection without sending any packets. This is especially useful on mobile devices, where waking up the radio just to close a connection would be wasteful.&lt;/p&gt;
+&lt;p&gt;&lt;code&gt;quic.Config.MaxIdleTimeout&lt;/code&gt; specifies how long the local endpoint is willing to keep an idle connection open after the handshake. It defaults to 30 seconds.&lt;/p&gt;
 &lt;div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code"&gt;
 &lt;div&gt;&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-go" data-lang="go"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="nx"&gt;quic&lt;/span&gt;&lt;span class="p"&gt;.&lt;/span&gt;&lt;span class="nx"&gt;Config&lt;/span&gt;&lt;span class="p"&gt;{&lt;/span&gt;&lt;span class="w"&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nx"&gt;MaxIdleTimeout&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="mi"&gt;45&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;*&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nx"&gt;time&lt;/span&gt;&lt;span class="p"&gt;.&lt;/span&gt;&lt;span class="nx"&gt;Second&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt;&lt;span class="w"&gt;
@@ -615,7 +614,7 @@ data-copied-label="Copied!"
 &lt;/button&gt;
 &lt;/div&gt;
 &lt;/div&gt;
-&lt;p&gt;Internally, every QUIC connection endpoint keeps track of the time when the connection was last used, and silently (without sending any packets) closes the connection if that period exceeds the negotiated idle timeout period.&lt;/p&gt;
+&lt;p&gt;The client and server negotiate the idle timeout during the handshake. In general, the shorter of the two timeouts applies. For example, if the client uses the configuration above and the server uses quic-go&amp;rsquo;s default, the idle timeout is 30 seconds. If the server sets a timeout of one minute, the client&amp;rsquo;s 45-second limit applies.&lt;/p&gt;
 &lt;h3 data-hextra-search-id="keeping-a-connection-alive"&gt;Keeping a Connection Alive&lt;span class="hx:absolute hx:-mt-20" id="keeping-a-connection-alive"&gt;&lt;/span&gt;
 &lt;a href="#keeping-a-connection-alive" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Endpoints can prevent the idle timeout from closing a QUIC connection by regularly sending application data. However, an application can also request the QUIC stack to keep the connection alive. This is done by regularly sending a PING frame before the idle timeout expires. A PING frame is a mechanism in QUIC used purely to elicit an acknowledgment from the peer, ensuring the connection is considered active.&lt;/p&gt;
 &lt;p&gt;Keep-Alives can be configured by setting the &lt;code&gt;KeepAlivePeriod&lt;/code&gt; option on the &lt;code&gt;quic.Config&lt;/code&gt;.&lt;/p&gt;
@@ -634,7 +633,7 @@ data-copied-label="Copied!"
 &lt;/button&gt;
 &lt;/div&gt;
 &lt;/div&gt;
-&lt;p&gt;This will cause a PING frame to be sent approximately every &lt;code&gt;KeepAlivePeriod&lt;/code&gt; while the connection is idle. If the idle timeout negotiated between the two endpoints is shorter than the &lt;code&gt;KeepAlivePeriod&lt;/code&gt;, PING frames may be sent more frequently.&lt;/p&gt;
+&lt;p&gt;While the connection is idle, quic-go sends a PING frame approximately every &lt;code&gt;KeepAlivePeriod&lt;/code&gt;, or more frequently if needed to prevent an idle timeout.&lt;/p&gt;
 &lt;div
 data-alert="warning" class="hextra-alert"
 &gt;
@@ -683,7 +682,7 @@ data-copied-label="Copied!"
 &lt;ul&gt;
 &lt;li&gt;&lt;code&gt;quic.VersionNegotiationError&lt;/code&gt;: Happens during the handshake, if &lt;a href="https://quic-go.net/docs/quic/transport/#version-negotiation"&gt;Version Negotiation&lt;/a&gt; fails, i.e. when there is no overlap between the client&amp;rsquo;s and the server&amp;rsquo;s supported QUIC versions.&lt;/li&gt;
 &lt;li&gt;&lt;code&gt;quic.HandshakeTimeoutError&lt;/code&gt;: Happens if the handshake doesn&amp;rsquo;t complete within twice &lt;code&gt;quic.Config.HandshakeIdleTimeout&lt;/code&gt;, even though packets are still being received from the peer.&lt;/li&gt;
-&lt;li&gt;&lt;code&gt;quic.IdleTimeoutError&lt;/code&gt;: Happens if no packets are received for &lt;code&gt;quic.Config.HandshakeIdleTimeout&lt;/code&gt; during the handshake (e.g. because the server is unreachable), or after completion of the handshake if the connection is &lt;a href="#idle-timeout"&gt;idle&lt;/a&gt; for longer than the minimum of both peers&amp;rsquo; idle timeouts.&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;quic.IdleTimeoutError&lt;/code&gt;: Happens if no packets are received for &lt;code&gt;quic.Config.HandshakeIdleTimeout&lt;/code&gt; during the handshake (e.g. because the server is unreachable), or if the &lt;a href="#idle-timeout"&gt;idle timeout&lt;/a&gt; expires after the handshake.&lt;/li&gt;
 &lt;li&gt;&lt;code&gt;quic.StatelessResetError&lt;/code&gt;: Happens when a &lt;a href="https://quic-go.net/docs/quic/transport/#stateless-reset"&gt;Stateless Reset&lt;/a&gt; is received.&lt;/li&gt;
 &lt;li&gt;&lt;code&gt;quic.TransportError&lt;/code&gt;: Can indicate a QUIC protocol violation, a rejected connection attempt (e.g. &lt;code&gt;CONNECTION_REFUSED&lt;/code&gt;), or a TLS handshake error.&lt;/li&gt;
 &lt;li&gt;&lt;code&gt;quic.ApplicationError&lt;/code&gt;: Happens when the remote decides to close the connection, see above.&lt;/li&gt;
